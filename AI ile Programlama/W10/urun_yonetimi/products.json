@@ -1,0 +1,852 @@
+[
+  {
+    "id": 1,
+    "ad": "Fender Player II Stratocaster HSS",
+    "kategori": "Elektro Gitar",
+    "fiyat": 42900,
+    "eski_fiyat": 46500,
+    "stok": 6,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Stratocaster+HSS",
+    "kisa_aciklama": "Meksika yapımı, humbucker köprü manyetikli çok yönlü Stratocaster.",
+    "ozellikler": [
+      "Kızılağaç gövde, akçaağaç sap",
+      "HSS manyetik dizilimi",
+      "2 noktalı tremolo köprü",
+      "22 perde, 9.5\" klavye radyusu"
+    ]
+  },
+  {
+    "id": 2,
+    "ad": "Gibson Les Paul Standard '50s",
+    "kategori": "Elektro Gitar",
+    "fiyat": 129900,
+    "eski_fiyat": null,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Les+Paul+Standard",
+    "kisa_aciklama": "Burstbucker manyetikleri ve kalın '50s sapıyla klasik Les Paul tonu.",
+    "ozellikler": [
+      "Maun gövde, akçaağaç kapak",
+      "Burstbucker 1 & 2 manyetikler",
+      "Gülağacı klavye",
+      "Sert kutu dahil"
+    ]
+  },
+  {
+    "id": 3,
+    "ad": "Epiphone Les Paul Standard '60s",
+    "kategori": "Elektro Gitar",
+    "fiyat": 28750,
+    "eski_fiyat": 31900,
+    "stok": 9,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Epiphone+Les+Paul",
+    "kisa_aciklama": "ProBucker manyetikli, ince '60s sap profiliyle uygun fiyatlı Les Paul.",
+    "ozellikler": [
+      "Maun gövde, AA alev akçaağaç kapak",
+      "ProBucker 2 & 3 manyetikler",
+      "CTS potansiyometreler",
+      "Grover tuner'lar"
+    ]
+  },
+  {
+    "id": 4,
+    "ad": "PRS SE Custom 24-08",
+    "kategori": "Elektro Gitar",
+    "fiyat": 46200,
+    "eski_fiyat": null,
+    "stok": 4,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=PRS+SE+Custom+24",
+    "kisa_aciklama": "Mini anahtarlarla 8 farklı ses sunan, rahat çalınan PRS klasiği.",
+    "ozellikler": [
+      "85/15 \"S\" manyetikler",
+      "Mini toggle ile bobin bölme",
+      "24 perde, geniş ince sap",
+      "PRS tremolo"
+    ]
+  },
+  {
+    "id": 5,
+    "ad": "Ibanez RG550 Genesis",
+    "kategori": "Elektro Gitar",
+    "fiyat": 39400,
+    "eski_fiyat": 42000,
+    "stok": 7,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Ibanez+RG550",
+    "kisa_aciklama": "Japon yapımı, hızlı Super Wizard sapıyla rock ve metal için ideal.",
+    "ozellikler": [
+      "Super Wizard HP sap",
+      "Edge tremolo köprü",
+      "HSH manyetik dizilimi",
+      "Japonya üretimi"
+    ]
+  },
+  {
+    "id": 6,
+    "ad": "Squier Classic Vibe '60s Telecaster",
+    "kategori": "Elektro Gitar",
+    "fiyat": 19950,
+    "eski_fiyat": null,
+    "stok": 15,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Squier+Telecaster",
+    "kisa_aciklama": "Vintage görünüm ve parlak twang tonuyla başlangıç için güçlü seçenek.",
+    "ozellikler": [
+      "Fender tasarımı Alnico manyetikler",
+      "Vintage tarz 3 eyerli köprü",
+      "Nikel kaplama donanım",
+      "C profil sap"
+    ]
+  },
+  {
+    "id": 7,
+    "ad": "Gretsch G5420T Electromatic",
+    "kategori": "Elektro Gitar",
+    "fiyat": 37800,
+    "eski_fiyat": 40900,
+    "stok": 3,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Gretsch+G5420T",
+    "kisa_aciklama": "İçi boş gövdeli, Bigsby tremololu rockabilly ve caz klasiği.",
+    "ozellikler": [
+      "Hollow body tasarım",
+      "FT-5E Filter'Tron manyetikler",
+      "Bigsby B60 tremolo",
+      "Laminat akçaağaç gövde"
+    ]
+  },
+  {
+    "id": 8,
+    "ad": "Martin D-28",
+    "kategori": "Akustik Gitar",
+    "fiyat": 148500,
+    "eski_fiyat": null,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Martin+D-28",
+    "kisa_aciklama": "Dreadnought formunun ölçütü sayılan, derin basslı efsanevi akustik.",
+    "ozellikler": [
+      "Masif Sitka ladin kapak",
+      "Masif doğu Hint gülağacı sırt ve yanlar",
+      "Abanoz klavye",
+      "Sert kutu dahil"
+    ]
+  },
+  {
+    "id": 9,
+    "ad": "Taylor 214ce",
+    "kategori": "Akustik Gitar",
+    "fiyat": 68900,
+    "eski_fiyat": 74500,
+    "stok": 5,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Taylor+214ce",
+    "kisa_aciklama": "Grand Auditorium gövdeli, sahneye hazır elektro-akustik.",
+    "ozellikler": [
+      "Masif Sitka ladin kapak",
+      "Cutaway gövde",
+      "Taylor ES2 elektronik",
+      "Gig bag dahil"
+    ]
+  },
+  {
+    "id": 10,
+    "ad": "Yamaha FG800",
+    "kategori": "Akustik Gitar",
+    "fiyat": 9850,
+    "eski_fiyat": 10900,
+    "stok": 24,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Yamaha+FG800",
+    "kisa_aciklama": "Masif kapaklı, fiyatına göre dolgun sesli en popüler başlangıç akustiği.",
+    "ozellikler": [
+      "Masif ladin kapak",
+      "Nato sırt ve yanlar",
+      "Dreadnought gövde",
+      "Ceviz klavye"
+    ]
+  },
+  {
+    "id": 11,
+    "ad": "Yamaha C40 II Klasik Gitar",
+    "kategori": "Akustik Gitar",
+    "fiyat": 4950,
+    "eski_fiyat": null,
+    "stok": 31,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Yamaha+C40+II",
+    "kisa_aciklama": "Konservatuvar ve müzik okulları için tercih edilen klasik gitar.",
+    "ozellikler": [
+      "Ladin kapak",
+      "Meranti sırt ve yanlar",
+      "Naylon teller",
+      "Tam boy (4/4)"
+    ]
+  },
+  {
+    "id": 12,
+    "ad": "Cordoba C5 Klasik Gitar",
+    "kategori": "Akustik Gitar",
+    "fiyat": 13400,
+    "eski_fiyat": 14900,
+    "stok": 11,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Cordoba+C5",
+    "kisa_aciklama": "Masif sedir kapağıyla sıcak ve yuvarlak tonlu klasik gitar.",
+    "ozellikler": [
+      "Masif Kanada sediri kapak",
+      "Maun sırt ve yanlar",
+      "Savarez teller",
+      "İspanyol topuk sap"
+    ]
+  },
+  {
+    "id": 13,
+    "ad": "Takamine GD30CE",
+    "kategori": "Akustik Gitar",
+    "fiyat": 17600,
+    "eski_fiyat": null,
+    "stok": 8,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Takamine+GD30CE",
+    "kisa_aciklama": "Dahili tuner ve ekolayzırlı, cutaway elektro-akustik dreadnought.",
+    "ozellikler": [
+      "Masif ladin kapak",
+      "TK-40D preamp",
+      "Dahili kromatik tuner",
+      "Cutaway gövde"
+    ]
+  },
+  {
+    "id": 14,
+    "ad": "Gibson J-45 Standard",
+    "kategori": "Akustik Gitar",
+    "fiyat": 139000,
+    "eski_fiyat": null,
+    "stok": 1,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Gibson+J-45",
+    "kisa_aciklama": "\"İşçi sınıfı kahramanı\" lakaplı, sıcak ve dengeli slope-shoulder akustik.",
+    "ozellikler": [
+      "Masif Sitka ladin kapak",
+      "Masif maun sırt ve yanlar",
+      "LR Baggs VTC elektronik",
+      "Sert kutu dahil"
+    ]
+  },
+  {
+    "id": 15,
+    "ad": "Fender Player II Precision Bass",
+    "kategori": "Bas Gitar",
+    "fiyat": 41500,
+    "eski_fiyat": null,
+    "stok": 6,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Precision+Bass",
+    "kisa_aciklama": "Yumruk gibi orta frekanslarıyla sayısız kayıtta kullanılmış klasik P-Bass.",
+    "ozellikler": [
+      "Kızılağaç gövde",
+      "Split-coil P manyetik",
+      "Modern C sap",
+      "4 telli, 34\" skala"
+    ]
+  },
+  {
+    "id": 16,
+    "ad": "Fender American Professional II Jazz Bass",
+    "kategori": "Bas Gitar",
+    "fiyat": 98700,
+    "eski_fiyat": 104000,
+    "stok": 3,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Jazz+Bass",
+    "kisa_aciklama": "ABD yapımı, V-Mod II manyetikli profesyonel Jazz Bass.",
+    "ozellikler": [
+      "V-Mod II Jazz Bass manyetikler",
+      "Yuvarlatılmış sap topuğu",
+      "HiMass köprü",
+      "ABD üretimi"
+    ]
+  },
+  {
+    "id": 17,
+    "ad": "Ibanez SR300E",
+    "kategori": "Bas Gitar",
+    "fiyat": 16900,
+    "eski_fiyat": 18500,
+    "stok": 12,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Ibanez+SR300E",
+    "kisa_aciklama": "Hafif gövdesi ve 3 bantlı aktif EQ'su ile çok yönlü modern bas.",
+    "ozellikler": [
+      "Aktif 3 bant EQ",
+      "Power Tap anahtarı",
+      "İnce SR4 sap",
+      "PowerSpan manyetikler"
+    ]
+  },
+  {
+    "id": 18,
+    "ad": "Squier Affinity Jazz Bass",
+    "kategori": "Bas Gitar",
+    "fiyat": 11250,
+    "eski_fiyat": null,
+    "stok": 18,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Squier+Jazz+Bass",
+    "kisa_aciklama": "Bas çalmaya başlayanlar için hafif ve rahat Jazz Bass.",
+    "ozellikler": [
+      "Kavak gövde",
+      "İki tek bobinli manyetik",
+      "İnce C sap",
+      "4 telli"
+    ]
+  },
+  {
+    "id": 19,
+    "ad": "Music Man StingRay Special",
+    "kategori": "Bas Gitar",
+    "fiyat": 132500,
+    "eski_fiyat": null,
+    "stok": 2,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=StingRay+Special",
+    "kisa_aciklama": "Neodimyum humbucker ve 18V preamp ile güçlü, net StingRay sesi.",
+    "ozellikler": [
+      "Neodimyum humbucker",
+      "18V 3 bant aktif preamp",
+      "Kavrulmuş akçaağaç sap",
+      "Hafifletilmiş gövde"
+    ]
+  },
+  {
+    "id": 20,
+    "ad": "Yamaha P-145 Dijital Piyano",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 22900,
+    "eski_fiyat": 24900,
+    "stok": 10,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Yamaha+P-145",
+    "kisa_aciklama": "GHC ağırlıklı tuşlarıyla kompakt ve taşınabilir 88 tuşlu dijital piyano.",
+    "ozellikler": [
+      "88 ağırlıklı tuş (GHC)",
+      "CFIIIS kuyruklu piyano örneklemesi",
+      "64 nota polifoni",
+      "USB-to-Host"
+    ]
+  },
+  {
+    "id": 21,
+    "ad": "Roland FP-30X Dijital Piyano",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 33400,
+    "eski_fiyat": null,
+    "stok": 7,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Roland+FP-30X",
+    "kisa_aciklama": "SuperNATURAL ses motoru ve Bluetooth ile ev ve sahne için piyano.",
+    "ozellikler": [
+      "PHA-4 Standard klavye",
+      "SuperNATURAL Piano ses",
+      "Bluetooth ses ve MIDI",
+      "256 nota polifoni"
+    ]
+  },
+  {
+    "id": 22,
+    "ad": "Kawai ES120",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 36900,
+    "eski_fiyat": 39500,
+    "stok": 4,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Kawai+ES120",
+    "kisa_aciklama": "Kawai'nin Responsive Hammer Compact tuşlarıyla doğal çalım hissi.",
+    "ozellikler": [
+      "RHC klavye mekanizması",
+      "Shigeru Kawai örneklemesi",
+      "Bluetooth MIDI",
+      "Dahili hoparlörler"
+    ]
+  },
+  {
+    "id": 23,
+    "ad": "Nord Stage 4 88",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 214000,
+    "eski_fiyat": null,
+    "stok": 1,
+    "puan": 5.0,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Nord+Stage+4",
+    "kisa_aciklama": "Piyano, org ve synth bölümleriyle sahnenin amiral gemisi.",
+    "ozellikler": [
+      "88 tuş Triple Sensor hammer action",
+      "Piyano, org ve synth motorları",
+      "Fiziksel kaydırıcılar",
+      "İsveç üretimi"
+    ]
+  },
+  {
+    "id": 24,
+    "ad": "Korg Minilogue XD",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 29800,
+    "eski_fiyat": null,
+    "stok": 6,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Korg+Minilogue+XD",
+    "kisa_aciklama": "Analog devreleri dijital multi-motorla birleştiren 4 sesli synthesizer.",
+    "ozellikler": [
+      "4 ses polifonik analog",
+      "Dijital multi-engine",
+      "16 adımlı sekansör",
+      "37 tuş"
+    ]
+  },
+  {
+    "id": 25,
+    "ad": "Arturia KeyLab Essential 61 mk3",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 9450,
+    "eski_fiyat": 10500,
+    "stok": 14,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=KeyLab+Essential+61",
+    "kisa_aciklama": "DAW entegrasyonu güçlü, 61 tuşlu MIDI kontrol klavyesi.",
+    "ozellikler": [
+      "61 hız duyarlı tuş",
+      "8 RGB pad",
+      "9 fader, 9 knob",
+      "Analog Lab yazılımı dahil"
+    ]
+  },
+  {
+    "id": 26,
+    "ad": "Casio CT-S300",
+    "kategori": "Klavye & Piyano",
+    "fiyat": 7200,
+    "eski_fiyat": null,
+    "stok": 20,
+    "puan": 4.4,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Casio+CT-S300",
+    "kisa_aciklama": "Dokunuşa duyarlı tuşlu, pille de çalışan hafif başlangıç klavyesi.",
+    "ozellikler": [
+      "61 dokunuş duyarlı tuş",
+      "400 ses, 77 ritim",
+      "Ders fonksiyonu",
+      "Pil ile kullanım"
+    ]
+  },
+  {
+    "id": 27,
+    "ad": "Roland TD-07KV Elektronik Davul",
+    "kategori": "Davul & Perküsyon",
+    "fiyat": 41900,
+    "eski_fiyat": 45000,
+    "stok": 5,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Roland+TD-07KV",
+    "kisa_aciklama": "Mesh pedleri ve sessiz çalışmasıyla evde pratik için ideal V-Drums seti.",
+    "ozellikler": [
+      "Çift katlı mesh pedler",
+      "TD-07 ses modülü",
+      "Bluetooth ses",
+      "Dahili koç modu"
+    ]
+  },
+  {
+    "id": 28,
+    "ad": "Alesis Nitro Max Elektronik Davul",
+    "kategori": "Davul & Perküsyon",
+    "fiyat": 17450,
+    "eski_fiyat": 19900,
+    "stok": 9,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Alesis+Nitro+Max",
+    "kisa_aciklama": "Bluetooth ve 440 sesle uygun fiyatlı, tam boy elektronik davul.",
+    "ozellikler": [
+      "8 parça mesh set",
+      "440+ davul sesi",
+      "Bluetooth bağlantı",
+      "Drumeo üyeliği"
+    ]
+  },
+  {
+    "id": 29,
+    "ad": "Pearl Export EXX 5 Parça Akustik Davul",
+    "kategori": "Davul & Perküsyon",
+    "fiyat": 47300,
+    "eski_fiyat": null,
+    "stok": 3,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Pearl+Export+EXX",
+    "kisa_aciklama": "Dünyanın en çok satan davul serisinin güncel, sehpaları dahil seti.",
+    "ozellikler": [
+      "Kavak/Asya maunu gövdeler",
+      "22\" bas davul",
+      "830 serisi sehpalar",
+      "Pedal dahil"
+    ]
+  },
+  {
+    "id": 30,
+    "ad": "Zildjian A Custom Zil Seti",
+    "kategori": "Davul & Perküsyon",
+    "fiyat": 38600,
+    "eski_fiyat": null,
+    "stok": 4,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Zildjian+A+Custom",
+    "kisa_aciklama": "Parlak ve canlı brilliant finişli, profesyonel zil paketi.",
+    "ozellikler": [
+      "14\" Hi-Hat",
+      "16\" Crash",
+      "20\" Medium Ride",
+      "Bonus 18\" Crash"
+    ]
+  },
+  {
+    "id": 31,
+    "ad": "Meinl Headliner Cajon",
+    "kategori": "Davul & Perküsyon",
+    "fiyat": 4150,
+    "eski_fiyat": 4600,
+    "stok": 22,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Meinl+Cajon",
+    "kisa_aciklama": "Ayarlanabilir snare telli, akustik setler için kompakt cajon.",
+    "ozellikler": [
+      "Huş ağacı gövde",
+      "Dahili snare teller",
+      "Kaymaz ayaklar",
+      "Almanya tasarımı"
+    ]
+  },
+  {
+    "id": 32,
+    "ad": "Vic Firth 5A Baget (4 Çift)",
+    "kategori": "Davul & Perküsyon",
+    "fiyat": 1250,
+    "eski_fiyat": null,
+    "stok": 60,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Vic+Firth+5A",
+    "kisa_aciklama": "Dünyada en çok tercih edilen baget ölçüsü, avantajlı 4'lü paket.",
+    "ozellikler": [
+      "Amerikan ceviz ağacı",
+      "Ahşap uç",
+      "5A ölçü",
+      "4 çift"
+    ]
+  },
+  {
+    "id": 33,
+    "ad": "Fender Blues Junior IV",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 34500,
+    "eski_fiyat": 36800,
+    "stok": 5,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Blues+Junior+IV",
+    "kisa_aciklama": "15 watt tam lambalı, sıcak ve kremamsı overdrive sunan kombo amfi.",
+    "ozellikler": [
+      "15W tam lambalı",
+      "12\" Celestion A-Type hoparlör",
+      "Spring reverb",
+      "Fat anahtarı"
+    ]
+  },
+  {
+    "id": 34,
+    "ad": "Boss Katana-50 MkII",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 14900,
+    "eski_fiyat": 16400,
+    "stok": 13,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Boss+Katana-50",
+    "kisa_aciklama": "Dahili Boss efektleriyle evde ve provada her işi gören modelleme amfisi.",
+    "ozellikler": [
+      "50W, 12\" hoparlör",
+      "5 amfi karakteri",
+      "60+ Boss efekti",
+      "USB kayıt çıkışı"
+    ]
+  },
+  {
+    "id": 35,
+    "ad": "Marshall DSL40CR",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 38200,
+    "eski_fiyat": null,
+    "stok": 3,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Marshall+DSL40CR",
+    "kisa_aciklama": "Klasik Marshall crunch'ı ve yüksek gain'i bir arada sunan lambalı kombo.",
+    "ozellikler": [
+      "40W tam lambalı",
+      "2 kanal, 4 mod",
+      "Celestion V-Type hoparlör",
+      "Dijital reverb"
+    ]
+  },
+  {
+    "id": 36,
+    "ad": "Ampeg Rocket Bass RB-110",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 12600,
+    "eski_fiyat": null,
+    "stok": 8,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Ampeg+RB-110",
+    "kisa_aciklama": "Vintage görünümlü, ev ve prova için 50 watt bas komboamfisi.",
+    "ozellikler": [
+      "50W, 10\" hoparlör",
+      "3 bant EQ + Ultra Hi/Lo",
+      "Kulaklık çıkışı",
+      "Aux girişi"
+    ]
+  },
+  {
+    "id": 37,
+    "ad": "Boss DS-1 Distortion Pedalı",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 2950,
+    "eski_fiyat": null,
+    "stok": 35,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Boss+DS-1",
+    "kisa_aciklama": "1978'den beri sayısız albümde kullanılan klasik distortion pedalı.",
+    "ozellikler": [
+      "Tone, Level, Dist kontrolleri",
+      "Sağlam metal kasa",
+      "9V pil veya adaptör",
+      "Japonya tasarımı"
+    ]
+  },
+  {
+    "id": 38,
+    "ad": "Electro-Harmonix Big Muff Pi",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 4400,
+    "eski_fiyat": 4900,
+    "stok": 17,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Big+Muff+Pi",
+    "kisa_aciklama": "Kalın ve uzun sustain'li fuzz sesinin efsanevi adresi.",
+    "ozellikler": [
+      "Volume, Tone, Sustain kontrolleri",
+      "True bypass",
+      "ABD üretimi",
+      "9V adaptör girişi"
+    ]
+  },
+  {
+    "id": 39,
+    "ad": "Line 6 HX Stomp",
+    "kategori": "Amfi & Efekt",
+    "fiyat": 26800,
+    "eski_fiyat": null,
+    "stok": 4,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Line+6+HX+Stomp",
+    "kisa_aciklama": "Pedal boyutunda tam HX amfi ve efekt modellemesi.",
+    "ozellikler": [
+      "300+ amfi, kabin ve efekt",
+      "Ses kartı olarak kullanım",
+      "3 ayak anahtarı",
+      "MIDI giriş/çıkış"
+    ]
+  },
+  {
+    "id": 40,
+    "ad": "Focusrite Scarlett 2i2 4. Nesil",
+    "kategori": "Stüdyo & Kayıt",
+    "fiyat": 7650,
+    "eski_fiyat": 8400,
+    "stok": 26,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Scarlett+2i2",
+    "kisa_aciklama": "Ev stüdyolarının standardı, 2 girişli USB-C ses kartı.",
+    "ozellikler": [
+      "24-bit/192 kHz",
+      "2 mikrofon/enstrüman girişi",
+      "Auto Gain ve Clip Safe",
+      "USB-C"
+    ]
+  },
+  {
+    "id": 41,
+    "ad": "Universal Audio Volt 276",
+    "kategori": "Stüdyo & Kayıt",
+    "fiyat": 11900,
+    "eski_fiyat": null,
+    "stok": 9,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=UA+Volt+276",
+    "kisa_aciklama": "Vintage mod ve dahili 76 kompresörlü 2 kanallı ses kartı.",
+    "ozellikler": [
+      "Vintage preamp modu",
+      "Dahili 76 kompresör",
+      "MIDI giriş/çıkış",
+      "UAD yazılım paketi"
+    ]
+  },
+  {
+    "id": 42,
+    "ad": "Shure SM57",
+    "kategori": "Stüdyo & Kayıt",
+    "fiyat": 4350,
+    "eski_fiyat": null,
+    "stok": 40,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Shure+SM57",
+    "kisa_aciklama": "Enstrüman mikrofonlamada onlarca yıldır endüstri standardı.",
+    "ozellikler": [
+      "Kardioid dinamik kapsül",
+      "Trampet ve gitar kabini için ideal",
+      "Dayanıklı yapı",
+      "XLR çıkış"
+    ]
+  },
+  {
+    "id": 43,
+    "ad": "Shure SM7B",
+    "kategori": "Stüdyo & Kayıt",
+    "fiyat": 17900,
+    "eski_fiyat": 19500,
+    "stok": 6,
+    "puan": 4.9,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Shure+SM7B",
+    "kisa_aciklama": "Vokal ve podcast kayıtlarının efsanevi dinamik mikrofonu.",
+    "ozellikler": [
+      "Kardioid dinamik",
+      "Bass roll-off ve presence anahtarları",
+      "Pop filtresi dahil",
+      "Elektromanyetik koruma"
+    ]
+  },
+  {
+    "id": 44,
+    "ad": "Audio-Technica ATH-M50x Kulaklık",
+    "kategori": "Stüdyo & Kayıt",
+    "fiyat": 6300,
+    "eski_fiyat": 6900,
+    "stok": 19,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=ATH-M50x",
+    "kisa_aciklama": "Net ve dengeli sesiyle stüdyo ve DJ'lerin vazgeçilmez kulaklığı.",
+    "ozellikler": [
+      "45 mm sürücüler",
+      "Kapalı kulak arkası tasarım",
+      "3 çıkarılabilir kablo",
+      "Katlanabilir"
+    ]
+  },
+  {
+    "id": 45,
+    "ad": "Yamaha HS5 Stüdyo Monitörü (Çift)",
+    "kategori": "Stüdyo & Kayıt",
+    "fiyat": 15800,
+    "eski_fiyat": null,
+    "stok": 0,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Yamaha+HS5",
+    "kisa_aciklama": "Dürüst ve düz frekans yanıtıyla mix için referans monitör çifti.",
+    "ozellikler": [
+      "5\" woofer, 1\" tweeter",
+      "70W bi-amp",
+      "Oda kontrolü anahtarları",
+      "XLR ve TRS girişler"
+    ]
+  },
+  {
+    "id": 46,
+    "ad": "Ernie Ball Regular Slinky Tel Seti (3'lü)",
+    "kategori": "Aksesuar",
+    "fiyat": 690,
+    "eski_fiyat": null,
+    "stok": 120,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Regular+Slinky",
+    "kisa_aciklama": "Elektro gitarlar için en popüler tel kalınlığı, 3 set bir arada.",
+    "ozellikler": [
+      "10-46 kalınlık",
+      "Nikel kaplı çelik",
+      "3 set",
+      "ABD üretimi"
+    ]
+  },
+  {
+    "id": 47,
+    "ad": "D'Addario EJ16 Akustik Tel Seti",
+    "kategori": "Aksesuar",
+    "fiyat": 340,
+    "eski_fiyat": 390,
+    "stok": 85,
+    "puan": 4.7,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=D%27Addario+EJ16",
+    "kisa_aciklama": "Fosfor bronz sargısıyla sıcak ve parlak akustik tel seti.",
+    "ozellikler": [
+      "12-53 light kalınlık",
+      "Fosfor bronz",
+      "Korozyona dayanıklı paket",
+      "ABD üretimi"
+    ]
+  },
+  {
+    "id": 48,
+    "ad": "Boss TU-3 Kromatik Akort Pedalı",
+    "kategori": "Aksesuar",
+    "fiyat": 3850,
+    "eski_fiyat": null,
+    "stok": 3,
+    "puan": 4.8,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Boss+TU-3",
+    "kisa_aciklama": "Sahnede en çok kullanılan, güç dağıtım çıkışlı akort pedalı.",
+    "ozellikler": [
+      "Kromatik ve gitar/bas modları",
+      "21 segment LED",
+      "Güç dağıtım çıkışı",
+      "Yüksek parlaklık modu"
+    ]
+  },
+  {
+    "id": 49,
+    "ad": "Fender Professional Enstrüman Kablosu 3 m",
+    "kategori": "Aksesuar",
+    "fiyat": 520,
+    "eski_fiyat": null,
+    "stok": 48,
+    "puan": 4.5,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Fender+Kablo+3m",
+    "kisa_aciklama": "Düşük gürültülü, dayanıklı örgülü enstrüman kablosu.",
+    "ozellikler": [
+      "3 metre",
+      "Düz - düz jak",
+      "Örgülü dış kılıf",
+      "Ömür boyu garanti"
+    ]
+  },
+  {
+    "id": 50,
+    "ad": "Gator Deluxe Elektro Gitar Kutusu",
+    "kategori": "Aksesuar",
+    "fiyat": 5900,
+    "eski_fiyat": 6500,
+    "stok": 7,
+    "puan": 4.6,
+    "gorsel": "https://placehold.co/600x400/f4f4f5/52525b?text=Gator+Gitar+Kutusu",
+    "kisa_aciklama": "Turnede gitarınızı güvende tutan, hafif ve sağlam kutu.",
+    "ozellikler": [
+      "ABS dış gövde",
+      "Peluş iç kaplama",
+      "Kilitli mandallar",
+      "Strat/Tele uyumlu"
+    ]
+  }
+]

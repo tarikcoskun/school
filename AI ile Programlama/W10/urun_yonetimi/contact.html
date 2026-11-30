@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akort Müzik iletişim, kargo, garanti ve sıkça sorulan sorular.">
+  <title>İletişim · Akort Müzik</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #66666e;
+      --line: #e4e4e7;
+      --soft: #f4f4f5;
+      --accent: #1f3a5f;
+      --accent-dark: #172c48;
+      --ok: #2f6b3a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 6px;
+      --wrap: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    /* Duyuru şeridi + navbar */
+    .duyuru { background: var(--ink); color: #f4f4f5; font-size: 13px; text-align: center; padding: 9px 16px; }
+    .duyuru strong { font-weight: 600; }
+    .navbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .navbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+    .logo { display: flex; align-items: baseline; gap: 8px; }
+    .logo-ad { font-family: var(--serif); font-size: 26px; letter-spacing: -0.02em; }
+    .logo-alt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .nav-linkler { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .nav-linkler a { color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .15s; }
+    .nav-linkler a:hover, .nav-linkler a.aktif { color: var(--ink); border-bottom-color: var(--accent); }
+    .sepet-btn { position: relative; display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 15px; transition: border-color .15s; }
+    .sepet-btn:hover { border-color: var(--ink); }
+    .sepet-btn svg { width: 18px; height: 18px; }
+    #sepet-sayac { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Butonlar */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius); padding: 11px 20px; font-size: 15px; font-weight: 500; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; transition: background .15s, border-color .15s, color .15s; }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-cizgi { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-cizgi:hover { background: transparent; border-color: var(--ink); }
+    .btn-vurgu { background: var(--accent); border-color: var(--accent); }
+    .btn-vurgu:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* Fiyat, puan, rozetler */
+    .fiyat { font-size: 18px; font-weight: 600; }
+    .eski { color: var(--muted); text-decoration: line-through; font-size: 14px; margin-left: 8px; font-weight: 400; }
+    .yildiz { color: var(--ink); letter-spacing: 1px; font-size: 14px; }
+    .puan-no { color: var(--muted); font-size: 13px; margin-left: 4px; }
+    .rozet { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: var(--accent); color: #fff; }
+    .stok-uyari { color: var(--accent); font-size: 13px; font-weight: 600; }
+    .stok-yok { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+    /* Footer */
+    footer { background: var(--ink); color: #c4c4cc; margin-top: 96px; font-size: 14px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 40px; padding: 56px 24px 40px; }
+    footer h4 { color: #fff; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+    footer .logo-ad { color: #fff; }
+    footer p { max-width: 320px; margin-top: 12px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer a:hover { color: #fff; }
+    .footer-alt { border-top: 1px solid #2e2e33; padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8e8e96; }
+
+    /* Sepet paneli */
+    .perde { position: fixed; inset: 0; background: rgba(24,24,27,.35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
+    .perde.acik { opacity: 1; pointer-events: auto; }
+    .sepet-panel { position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%); background: var(--surface); z-index: 50; transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; }
+    .sepet-panel.acik { transform: none; }
+    .sepet-bas { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
+    .sepet-bas h2 { font-size: 22px; }
+    .kapat { background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); }
+    .sepet-liste { flex: 1; overflow-y: auto; padding: 8px 24px; }
+    .sepet-satir { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center; }
+    .sepet-satir img { width: 64px; height: 48px; object-fit: cover; border-radius: 4px; background: var(--soft); }
+    .sepet-satir .ad { font-size: 14px; font-weight: 500; }
+    .sepet-satir .alt { font-size: 13px; color: var(--muted); }
+    .sil { background: none; border: 0; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline; }
+    .sepet-bos { color: var(--muted); padding: 40px 0; text-align: center; }
+    .sepet-ayak { border-top: 1px solid var(--line); padding: 20px 24px; display: grid; gap: 12px; }
+    .toplam { display: flex; justify-content: space-between; font-size: 17px; }
+    .toplam strong { font-weight: 600; }
+
+    /* Bildirim */
+    .bildirim { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: var(--radius); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 60; }
+    .bildirim.goster { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 760px) {
+      .navbar .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+      .nav-linkler { gap: 18px; font-size: 14px; width: 100%; justify-content: space-between; }
+      .logo-alt { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+
+
+    .sayfa-bas { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+    .sayfa-bas h1 { font-size: clamp(38px, 5vw, 56px); margin: 0 0 14px; }
+    .sayfa-bas p { color: var(--muted); font-size: 18px; max-width: 600px; }
+    .bolum { padding-top: 64px; scroll-margin-top: 70px; }
+    .bolum > h2 { font-size: 30px; margin: 0 0 24px; }
+    .bilgi-kartlari { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bilgi-kart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .bilgi-kart .buyuk { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--accent); }
+    .bilgi-kart h3 { font-size: 21px; margin: 14px 0 8px; }
+    .bilgi-kart p { color: var(--muted); font-size: 15px; }
+    .iki-kolon { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .sss { border-top: 1px solid var(--line); }
+    .sss-oge { border-bottom: 1px solid var(--line); }
+    .sss-soru { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; background: none; border: 0; padding: 20px 0; font-size: 17px; font-weight: 500; cursor: pointer; }
+    .sss-soru .isaret { flex-shrink: 0; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: var(--muted); transition: transform .2s; }
+    .sss-oge.acik .isaret { transform: rotate(45deg); color: var(--accent); border-color: var(--accent); }
+    .sss-cevap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+    .sss-cevap > div { overflow: hidden; }
+    .sss-cevap p { color: var(--muted); padding-bottom: 20px; }
+    .sss-oge.acik .sss-cevap { grid-template-rows: 1fr; }
+    .form-kart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+    .form-kart h2 { font-size: 26px; margin-bottom: 6px; }
+    .form-kart > p { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .alan { margin-bottom: 10px; }
+    .alan label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .alan input, .alan select, .alan textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 11px 13px; transition: border-color .15s; }
+    .alan textarea { min-height: 130px; resize: vertical; }
+    .alan input:focus, .alan select:focus, .alan textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+    .alan.hatali input, .alan.hatali select, .alan.hatali textarea { border-color: #b3261e; }
+    .hata { color: #b3261e; font-size: 13px; margin-top: 4px; min-height: 20px; }
+    .form-kart .btn { width: 100%; height: 48px; }
+    .basari { display: none; margin-top: 16px; padding: 14px 16px; border-radius: var(--radius); background: #edf4ee; color: var(--ok); border: 1px solid #cfe2d2; font-size: 15px; }
+    .basari.goster { display: block; }
+    .magaza { margin-top: 36px; display: grid; gap: 14px; font-size: 15px; }
+    .magaza div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .magaza span { color: var(--muted); }
+    @media (max-width: 860px) {
+      .bilgi-kartlari, .iki-kolon { grid-template-columns: 1fr; }
+      .iki-kolon { gap: 48px; }
+      .form-kart { padding: 24px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="duyuru"><strong>Kasım fırsatları:</strong> seçili gitar ve amfilerde %15'e varan indirim · 2.000 TL üzeri ücretsiz kargo</div>
+  <header class="navbar">
+    <div class="wrap">
+      <a href="index.html" class="logo" aria-label="Akort Müzik ana sayfa">
+        <span class="logo-ad">Akort</span><span class="logo-alt">Müzik</span>
+      </a>
+      <nav class="nav-linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="contact.html" class="aktif">İletişim</a>
+        <button class="sepet-btn" id="sepet-ac" type="button" aria-label="Sepetim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          Sepetim <span id="sepet-sayac">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="sayfa-bas">
+      <h1>Size nasıl yardımcı olabiliriz?</h1>
+      <p>Enstrüman seçimi, sipariş veya servis hakkında sorularınız için ekibimiz hafta içi ve cumartesi günleri yanınızda.</p>
+    </section>
+
+    <section class="bolum" id="bilgi">
+      <h2>Kargo, garanti ve memnuniyet</h2>
+      <div class="bilgi-kartlari">
+        <article class="bilgi-kart">
+          <div class="buyuk">1–3 gün</div>
+          <h3>Hızlı kargo</h3>
+          <p>Stoktaki ürünler 1–3 iş günü içinde kargoya verilir. 2.000 TL ve üzeri siparişlerde kargo ücretsizdir. Gitarlar sert kutu veya çift katlı koliyle gönderilir.</p>
+        </article>
+        <article class="bilgi-kart">
+          <div class="buyuk">2 yıl</div>
+          <h3>Resmi garanti</h3>
+          <p>Tüm ürünler distribütör garantilidir. Garanti süresince arızalı ürünlerin servis ve kargo ücreti bize aittir; servis süresi en fazla 20 iş günüdür.</p>
+        </article>
+        <article class="bilgi-kart">
+          <div class="buyuk">4,8 / 5</div>
+          <h3>Müşteri memnuniyeti</h3>
+          <p>12.000'den fazla değerlendirmede ortalama puanımız 4,8. Ürünü beğenmezseniz 30 gün içinde ücretsiz iade edebilirsiniz.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bolum iki-kolon">
+      <div id="sss">
+        <h2 style="font-size:30px;margin:0 0 24px">Sıkça sorulan sorular</h2>
+        <div class="sss" id="sss-liste">
+          <div class="sss-oge">
+            <button class="sss-soru" type="button" aria-expanded="false">Gitarlar gönderilmeden önce ayarlanıyor mu?<span class="isaret">+</span></button>
+            <div class="sss-cevap"><div><p>Evet. Her gitar ve bas, atölyemizde tel yüksekliği, intonasyon ve perde kontrolünden geçirilir; ardından yeni tellerle ve akort edilmiş şekilde paketlenir. Bu hizmet ücretsizdir.</p></div></div>
+          </div>
+          <div class="sss-oge">
+            <button class="sss-soru" type="button" aria-expanded="false">İade ve değişim nasıl yapılır?<span class="isaret">+</span></button>
+            <div class="sss-cevap"><div><p>Teslimattan itibaren 30 gün içinde, kullanılmamış ve orijinal ambalajındaki ürünleri iade edebilirsiniz. İletişim formundan talep oluşturmanız yeterli; iade kargo kodunu e-postayla göndeririz.</p></div></div>
+          </div>
+          <div class="sss-oge">
+            <button class="sss-soru" type="button" aria-expanded="false">Taksitli ödeme yapabilir miyim?<span class="isaret">+</span></button>
+            <div class="sss-cevap"><div><p>Anlaşmalı kredi kartlarına 3, 6 ve 9 aya kadar taksit seçeneği sunuyoruz. Kampanya dönemlerinde seçili ürünlerde vade farksız taksit uygulanır.</p></div></div>
+          </div>
+          <div class="sss-oge">
+            <button class="sss-soru" type="button" aria-expanded="false">Mağazada ürünleri deneyebilir miyim?<span class="isaret">+</span></button>
+            <div class="sss-cevap"><div><p>Elbette. Karaköy mağazamızdaki deneme odalarında gitarları, amfileri ve dijital piyanoları sakin bir ortamda deneyebilirsiniz. Randevu almanıza gerek yok.</p></div></div>
+          </div>
+          <div class="sss-oge">
+            <button class="sss-soru" type="button" aria-expanded="false">Eski enstrümanımı takas edebilir miyim?<span class="isaret">+</span></button>
+            <div class="sss-cevap"><div><p>Gitar, bas ve amfiler için takas değerlendirmesi yapıyoruz. Enstrümanınızın fotoğraflarını formdan “Takas” konusuyla gönderin, 2 iş günü içinde teklif iletelim.</p></div></div>
+          </div>
+        </div>
+
+        <div class="magaza">
+          <div><span>Adres</span>Kemeraltı Cad. No: 24, Karaköy, İstanbul</div>
+          <div><span>Çalışma saatleri</span>Pazartesi–Cumartesi 10:00–20:00</div>
+          <div><span>Telefon</span>0212 555 01 98</div>
+          <div><span>E-posta</span>destek@akortmuzik.com</div>
+        </div>
+      </div>
+
+      <div class="form-kart" id="form">
+        <h2>Bize yazın</h2>
+        <p>Mesajınızı bırakın, en geç bir iş günü içinde dönüş yapalım.</p>
+        <form id="iletisim-formu" novalidate>
+          <div class="alan">
+            <label for="ad">Ad Soyad</label>
+            <input type="text" id="ad" name="ad" autocomplete="name">
+            <div class="hata" id="ad-hata"></div>
+          </div>
+          <div class="alan">
+            <label for="eposta">E-posta</label>
+            <input type="email" id="eposta" name="eposta" autocomplete="email" placeholder="ornek@mail.com">
+            <div class="hata" id="eposta-hata"></div>
+          </div>
+          <div class="alan">
+            <label for="konu">Konu</label>
+            <select id="konu" name="konu">
+              <option value="">Bir konu seçin</option>
+              <option>Ürün danışmanlığı</option>
+              <option>Sipariş durumu</option>
+              <option>İade ve değişim</option>
+              <option>Garanti ve servis</option>
+              <option>Takas</option>
+              <option>Diğer</option>
+            </select>
+            <div class="hata" id="konu-hata"></div>
+          </div>
+          <div class="alan">
+            <label for="mesaj">Mesaj</label>
+            <textarea id="mesaj" name="mesaj"></textarea>
+            <div class="hata" id="mesaj-hata"></div>
+          </div>
+          <button class="btn" type="submit">Mesajı gönder</button>
+          <div class="basari" id="basari" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <span class="logo-ad">Akort</span>
+        <p>Gitardan stüdyo ekipmanına, 1998'den beri müzisyenlerin yanında. Her enstrüman satıştan önce atölyemizde kontrol edilir ve ayarlanır.</p>
+      </div>
+      <div>
+        <h4>Mağaza</h4>
+        <ul>
+          <li><a href="index.html#urunler">Tüm ürünler</a></li>
+          <li><a href="index.html?kategori=Elektro%20Gitar#urunler">Elektro gitar</a></li>
+          <li><a href="index.html?kategori=Klavye%20%26%20Piyano#urunler">Klavye & piyano</a></li>
+          <li><a href="index.html?kategori=St%C3%BCdyo%20%26%20Kay%C4%B1t#urunler">Stüdyo & kayıt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Yardım</h4>
+        <ul>
+          <li><a href="contact.html#sss">Sıkça sorulanlar</a></li>
+          <li><a href="contact.html#bilgi">Kargo & iade</a></li>
+          <li><a href="contact.html#bilgi">Garanti</a></li>
+          <li><a href="contact.html#form">Bize yazın</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Mağazamız</h4>
+        <ul>
+          <li>Kemeraltı Cad. No: 24, Karaköy, İstanbul</li>
+          <li>Pzt–Cmt 10:00–20:00</li>
+          <li>0212 555 01 98</li>
+          <li>destek@akortmuzik.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-alt">
+      <span>© 2026 Akort Müzik. Tüm hakları saklıdır.</span>
+      <span>Güvenli ödeme · 2 yıl garanti · 30 gün iade</span>
+    </div>
+  </footer>
+
+  <div class="perde" id="perde"></div>
+  <aside class="sepet-panel" id="sepet-panel" aria-label="Sepet">
+    <div class="sepet-bas">
+      <h2>Sepetim</h2>
+      <button class="kapat" id="sepet-kapat" type="button" aria-label="Kapat">×</button>
+    </div>
+    <div class="sepet-liste" id="sepet-liste"></div>
+    <div class="sepet-ayak">
+      <div class="toplam"><span>Ara toplam</span><strong id="sepet-toplam">0 TL</strong></div>
+      <button class="btn btn-vurgu" id="siparis-btn" type="button">Siparişi tamamla</button>
+      <button class="btn btn-cizgi" id="sepet-temizle" type="button">Sepeti boşalt</button>
+    </div>
+  </aside>
+  <div class="bildirim" id="bildirim" role="status"></div>
+
+  <script>
+
+    // ---------- Ortak: ürün verisi, sepet, bildirim ----------
+    const SEPET_ANAHTARI = "akort_sepet";
+    let urunlerPromise = null;
+
+    function urunleriGetir() {
+      if (!urunlerPromise) {
+        urunlerPromise = fetch("products.json").then((yanit) => {
+          if (!yanit.ok) throw new Error("products.json okunamadı");
+          return yanit.json();
+        });
+      }
+      return urunlerPromise;
+    }
+
+    const tl = (sayi) => sayi.toLocaleString("tr-TR") + " TL";
+
+    function yildizlar(puan) {
+      const tam = Math.round(puan);
+      return "★".repeat(tam) + "☆".repeat(5 - tam);
+    }
+
+    function indirimOrani(urun) {
+      if (!urun.eski_fiyat || urun.eski_fiyat <= urun.fiyat) return 0;
+      return Math.round((1 - urun.fiyat / urun.eski_fiyat) * 100);
+    }
+
+    function kacis(metin) {
+      return String(metin).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function sepetiOku() {
+      try { return JSON.parse(localStorage.getItem(SEPET_ANAHTARI)) || {}; }
+      catch { return {}; }
+    }
+
+    function sepetiYaz(sepet) {
+      localStorage.setItem(SEPET_ANAHTARI, JSON.stringify(sepet));
+      sayaciGuncelle();
+      sepetPaneliniCiz();
+    }
+
+    function sepettekiAdet(id) {
+      return sepetiOku()[id] || 0;
+    }
+
+    function sayaciGuncelle() {
+      const toplam = Object.values(sepetiOku()).reduce((a, b) => a + b, 0);
+      document.getElementById("sepet-sayac").textContent = toplam;
+    }
+
+    function sepeteEkle(urun, adet = 1) {
+      const sepet = sepetiOku();
+      const mevcut = sepet[urun.id] || 0;
+      const eklenebilir = Math.min(adet, urun.stok - mevcut);
+      if (eklenebilir <= 0) {
+        bildirimGoster(urun.stok === 0 ? "Bu ürün şu an stokta yok." : "Stoktaki tüm adetler zaten sepetinizde.");
+        return false;
+      }
+      sepet[urun.id] = mevcut + eklenebilir;
+      sepetiYaz(sepet);
+      bildirimGoster(`${eklenebilir} × ${urun.ad} sepete eklendi.`);
+      return true;
+    }
+
+    let bildirimZamanlayici;
+    function bildirimGoster(mesaj) {
+      const kutu = document.getElementById("bildirim");
+      kutu.textContent = mesaj;
+      kutu.classList.add("goster");
+      clearTimeout(bildirimZamanlayici);
+      bildirimZamanlayici = setTimeout(() => kutu.classList.remove("goster"), 2400);
+    }
+
+    async function sepetPaneliniCiz() {
+      const liste = document.getElementById("sepet-liste");
+      const sepet = sepetiOku();
+      const idler = Object.keys(sepet);
+      if (idler.length === 0) {
+        liste.innerHTML = '<p class="sepet-bos">Sepetiniz şu an boş.</p>';
+        document.getElementById("sepet-toplam").textContent = tl(0);
+        return;
+      }
+      let urunler = [];
+      try { urunler = await urunleriGetir(); } catch { return; }
+      let toplam = 0;
+      liste.innerHTML = idler.map((id) => {
+        const urun = urunler.find((u) => u.id === Number(id));
+        if (!urun) return "";
+        toplam += urun.fiyat * sepet[id];
+        return `<div class="sepet-satir">
+          <img src="${urun.gorsel}" alt="">
+          <div><a class="ad" href="product.html?id=${urun.id}">${kacis(urun.ad)}</a>
+            <div class="alt">${sepet[id]} adet × ${tl(urun.fiyat)}</div></div>
+          <button class="sil" data-sil="${urun.id}" type="button">Kaldır</button>
+        </div>`;
+      }).join("");
+      document.getElementById("sepet-toplam").textContent = tl(toplam);
+    }
+
+    function paneliAc(acik) {
+      document.getElementById("sepet-panel").classList.toggle("acik", acik);
+      document.getElementById("perde").classList.toggle("acik", acik);
+    }
+
+    document.getElementById("sepet-ac").addEventListener("click", () => { sepetPaneliniCiz(); paneliAc(true); });
+    document.getElementById("sepet-kapat").addEventListener("click", () => paneliAc(false));
+    document.getElementById("perde").addEventListener("click", () => paneliAc(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") paneliAc(false); });
+    document.getElementById("sepet-liste").addEventListener("click", (e) => {
+      const id = e.target.dataset.sil;
+      if (!id) return;
+      const sepet = sepetiOku();
+      delete sepet[id];
+      sepetiYaz(sepet);
+    });
+    document.getElementById("sepet-temizle").addEventListener("click", () => sepetiYaz({}));
+    document.getElementById("siparis-btn").addEventListener("click", () => {
+      bildirimGoster(Object.keys(sepetiOku()).length ? "Ödeme adımı projenin 2. aşamasında eklenecek." : "Sepetiniz boş.");
+    });
+    window.addEventListener("storage", sayaciGuncelle);
+    sayaciGuncelle();
+
+
+    // ---------- İletişim: SSS akordeonu ----------
+    document.getElementById("sss-liste").addEventListener("click", (e) => {
+      const soru = e.target.closest(".sss-soru");
+      if (!soru) return;
+      const oge = soru.parentElement;
+      const acilacak = !oge.classList.contains("acik");
+      document.querySelectorAll(".sss-oge").forEach((o) => {
+        o.classList.remove("acik");
+        o.querySelector(".sss-soru").setAttribute("aria-expanded", "false");
+      });
+      if (acilacak) {
+        oge.classList.add("acik");
+        soru.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    // ---------- İletişim formu doğrulama ----------
+    const form = document.getElementById("iletisim-formu");
+    const basari = document.getElementById("basari");
+    const EPOSTA_DESENI = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    const kurallar = {
+      ad: (d) => !d ? "Ad Soyad alanı boş bırakılamaz." : d.length < 3 ? "Lütfen adınızı ve soyadınızı girin." : "",
+      eposta: (d) => !d ? "E-posta alanı boş bırakılamaz." : !EPOSTA_DESENI.test(d) ? "Geçerli bir e-posta adresi girin (ör. ad@mail.com)." : "",
+      konu: (d) => !d ? "Lütfen bir konu seçin." : "",
+      mesaj: (d) => !d ? "Mesaj alanı boş bırakılamaz." : d.length < 10 ? "Mesajınız en az 10 karakter olmalı." : "",
+    };
+
+    function alaniDenetle(ad) {
+      const girdi = form.elements[ad];
+      const hata = kurallar[ad](girdi.value.trim());
+      document.getElementById(`${ad}-hata`).textContent = hata;
+      girdi.closest(".alan").classList.toggle("hatali", Boolean(hata));
+      return !hata;
+    }
+
+    Object.keys(kurallar).forEach((ad) => {
+      const girdi = form.elements[ad];
+      girdi.addEventListener("blur", () => { if (girdi.value.trim()) alaniDenetle(ad); });
+      girdi.addEventListener("input", () => {
+        if (girdi.closest(".alan").classList.contains("hatali")) alaniDenetle(ad);
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      basari.classList.remove("goster");
+      const sonuclar = Object.keys(kurallar).map(alaniDenetle);
+      if (sonuclar.includes(false)) {
+        form.querySelector(".hatali input, .hatali select, .hatali textarea").focus();
+        return;
+      }
+      const ad = form.elements.ad.value.trim().split(" ")[0];
+      basari.textContent = `Teşekkürler ${ad}, mesajınız alındı. En geç bir iş günü içinde ${form.elements.eposta.value.trim()} adresine dönüş yapacağız.`;
+      basari.classList.add("goster");
+      form.reset();
+    });
+
+  </script>
+</body>
+</html>
