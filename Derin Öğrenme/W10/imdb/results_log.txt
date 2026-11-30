@@ -1,0 +1,44 @@
+Toplam 50000 yorum, 418 tekrar silindi -> 49582 yorum
+sentiment
+positive    24884
+negative    24698
+Eğitim=31732  Doğrulama=7933  Test=9917
+
+>> Baseline çalışıyor...
+   Accuracy=0.8768 ± 0.0008  F1=0.8794  AUC=0.9497
+
+>> max_len=50 çalışıyor...
+   Accuracy=0.7870 ± 0.0011  F1=0.7882  AUC=0.8746
+
+>> max_len=500 çalışıyor...
+   Accuracy=0.8967 ± 0.0007  F1=0.8986  AUC=0.9607
+
+>> lr=0.0001 çalışıyor...
+   Accuracy=0.8598 ± 0.0006  F1=0.8619  AUC=0.9375
+
+>> lr=0.01 çalışıyor...
+   Accuracy=0.8711 ± 0.0011  F1=0.8740  AUC=0.9456
+
+>> vocab_size=1000 çalışıyor...
+   Accuracy=0.8396 ± 0.0009  F1=0.8442  AUC=0.9242
+
+>> vocab_size=30000 çalışıyor...
+   Accuracy=0.8812 ± 0.0034  F1=0.8830  AUC=0.9527
+
+==============================================================================================================
+KARŞILAŞTIRMA TABLOSU (test verisi, 3 seed ortalaması)
+==============================================================================================================
+           Deney  Accuracy  Precision  Recall  Specificity     F1    AUC  Accuracy_std  EnIyiEpoch  ValAcc  SonTrainAcc  SonValAcc
+        Baseline    0.8768     0.8647  0.8946       0.8590 0.8794 0.9497        0.0008      3.0000  0.8761       0.9618     0.8577
+      max_len=50    0.7870     0.7869  0.7895       0.7845 0.7882 0.8746        0.0011      2.0000  0.7918       0.9074     0.7720
+     max_len=500    0.8967     0.8859  0.9116       0.8817 0.8986 0.9607        0.0007      3.0000  0.8977       0.9676     0.8828
+       lr=0.0001    0.8598     0.8521  0.8720       0.8475 0.8619 0.9375        0.0006     10.0000  0.8626       0.8656     0.8626
+         lr=0.01    0.8711     0.8577  0.8913       0.8507 0.8740 0.9456        0.0011      1.0000  0.8709       0.9285     0.8518
+ vocab_size=1000    0.8396     0.8237  0.8658       0.8132 0.8442 0.9242        0.0009      7.3333  0.8448       0.8571     0.8427
+vocab_size=30000    0.8812     0.8730  0.8932       0.8691 0.8830 0.9527        0.0034      2.3333  0.8823       0.9925     0.8607
+
+Doğrulamaya göre en iyi: max_len=500. Örnek tahminler:
+  [OLUMLU  p=1.00] An absolutely wonderful film with brilliant acting, I loved every minute.
+  [OLUMSUZ p=0.00] Terrible plot, awful acting. A complete waste of time.
+  [OLUMSUZ p=0.39] The movie was not good at all.
+  [OLUMLU  p=0.96] I expected it to be boring, but it was surprisingly great.

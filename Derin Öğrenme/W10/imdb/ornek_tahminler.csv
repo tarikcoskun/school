@@ -1,0 +1,5 @@
+Yorum,p_olumlu,Model
+"An absolutely wonderful film with brilliant acting, I loved every minute.",0.9999992,max_len=500
+"Terrible plot, awful acting. A complete waste of time.",3.5312205e-20,max_len=500
+The movie was not good at all.,0.3878848,max_len=500
+"I expected it to be boring, but it was surprisingly great.",0.9579919,max_len=500
