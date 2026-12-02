@@ -1,0 +1,80 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:KutuphaneOtomasyonu.Formlar"
+             xmlns:m="using:KutuphaneOtomasyonu.Modeller"
+             x:Class="KutuphaneOtomasyonu.Formlar.Form2_KitapIslemleri">
+
+  <DockPanel Margin="20">
+
+    <!-- Sağ: kitap bilgileri -->
+    <Border DockPanel.Dock="Right" Classes="panel" Width="300" Margin="16,0,0,0">
+      <ScrollViewer>
+        <StackPanel>
+          <TextBlock x:Name="lblMod" FontSize="16" FontWeight="SemiBold" Text="Yeni Kitap" />
+
+          <TextBlock Classes="etiket" Text="Kitap adı *" />
+          <TextBox x:Name="txtAd" />
+
+          <TextBlock Classes="etiket" Text="Yazar" />
+          <TextBox x:Name="txtYazar" />
+
+          <TextBlock Classes="etiket" Text="ISBN" />
+          <TextBox x:Name="txtIsbn" />
+
+          <TextBlock Classes="etiket" Text="Yayınevi" />
+          <TextBox x:Name="txtYayinevi" />
+
+          <TextBlock Classes="etiket" Text="Kategori" />
+          <AutoCompleteBox x:Name="acKategori" FilterMode="StartsWith" MinimumPrefixLength="0" />
+
+          <Grid ColumnDefinitions="*,12,*">
+            <StackPanel Grid.Column="0">
+              <TextBlock Classes="etiket" Text="Basım yılı" />
+              <NumericUpDown x:Name="nudYil" Minimum="1450" Value="2024" Increment="1" FormatString="0" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Classes="etiket" Text="Stok adedi" />
+              <NumericUpDown x:Name="nudStok" Minimum="0" Maximum="999" Value="1" Increment="1" FormatString="0" />
+            </StackPanel>
+          </Grid>
+
+          <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,8,Auto" Margin="0,20,0,0">
+            <Button x:Name="btnEkle" Grid.Row="0" Grid.Column="0" Classes="genis accent"
+                    Content="Ekle" Click="BtnEkle_Click" />
+            <Button x:Name="btnGuncelle" Grid.Row="0" Grid.Column="2" Classes="genis"
+                    Content="Güncelle" Click="BtnGuncelle_Click" IsEnabled="False" />
+            <Button x:Name="btnSil" Grid.Row="2" Grid.Column="0" Classes="genis"
+                    Content="Sil" Click="BtnSil_Click" IsEnabled="False" />
+            <Button x:Name="btnTemizle" Grid.Row="2" Grid.Column="2" Classes="genis"
+                    Content="Temizle" Click="BtnTemizle_Click" />
+          </Grid>
+
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- Üst: arama -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <TextBox x:Name="txtArama" Grid.Column="0"
+               PlaceholderText="Ara: kitap adı, yazar, ISBN, yayınevi veya kategori"
+               TextChanged="TxtArama_TextChanged" />
+      <TextBlock x:Name="lblSayi" Grid.Column="1" Classes="aciklama"
+                 VerticalAlignment="Center" Margin="12,0,0,0" />
+    </Grid>
+
+    <!-- Kitap listesi -->
+    <DataGrid x:Name="dgKitaplar" x:DataType="m:Kitap" SelectionChanged="DgKitaplar_SelectionChanged">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="No" Binding="{Binding Id, Mode=OneWay}" Width="62" />
+        <DataGridTextColumn Header="Kitap Adı" Binding="{Binding Ad, Mode=OneWay}" Width="2*" />
+        <DataGridTextColumn Header="Yazar" Binding="{Binding Yazar, Mode=OneWay}" Width="1.4*" />
+        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn, Mode=OneWay}" Width="135" />
+        <DataGridTextColumn Header="Yayınevi" Binding="{Binding Yayinevi, Mode=OneWay}" Width="*" />
+        <DataGridTextColumn Header="Yıl" Binding="{Binding BasimYili, Mode=OneWay}" Width="66" />
+        <DataGridTextColumn Header="Kategori" Binding="{Binding Kategori, Mode=OneWay}" Width="95" />
+        <DataGridTextColumn Header="Stok" Binding="{Binding StokAdedi, Mode=OneWay}" Width="72" />
+        <DataGridTextColumn Header="Mevcut" Binding="{Binding MevcutAdet, Mode=OneWay}" Width="88" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</f:TemelForm>

@@ -1,0 +1,74 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:KutuphaneOtomasyonu.Formlar"
+             xmlns:m="using:KutuphaneOtomasyonu.Modeller"
+             x:Class="KutuphaneOtomasyonu.Formlar.Form4_OduncIslemleri">
+
+  <DockPanel Margin="20">
+
+    <!-- Ödünç verme paneli -->
+    <Border DockPanel.Dock="Top" Classes="panel" Margin="0,0,0,14">
+      <StackPanel>
+        <TextBlock FontSize="16" FontWeight="SemiBold" Text="Ödünç Ver" />
+        <Grid ColumnDefinitions="1.2*,12,1.6*,12,110,12,Auto" Margin="0,4,0,0">
+          <StackPanel Grid.Column="0">
+            <TextBlock Classes="etiket" Text="Üye" />
+            <ComboBox x:Name="cmbUye" HorizontalAlignment="Stretch" PlaceholderText="Üye seçin" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Classes="etiket" Text="Kitap (sadece rafta olanlar)" />
+            <ComboBox x:Name="cmbKitap" HorizontalAlignment="Stretch" PlaceholderText="Kitap seçin" />
+          </StackPanel>
+          <StackPanel Grid.Column="4">
+            <TextBlock Classes="etiket" Text="Süre (gün)" />
+            <NumericUpDown x:Name="nudSure" Minimum="1" Maximum="60" Value="14" Increment="1"
+                           FormatString="0" ValueChanged="NudSure_ValueChanged" />
+          </StackPanel>
+          <Button x:Name="btnOduncVer" Grid.Column="6" Classes="accent" VerticalAlignment="Bottom"
+                  Content="Ödünç Ver" Click="BtnOduncVer_Click" />
+        </Grid>
+        <TextBlock x:Name="lblSonTeslim" Classes="aciklama" FontSize="12" Margin="0,8,0,0" />
+      </StackPanel>
+    </Border>
+
+    <!-- Liste filtresi + iade -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,10">
+      <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+        <RadioButton x:Name="rbOduncte" GroupName="durum" Content="Ödünçteki" IsChecked="True"
+                     IsCheckedChanged="Filtre_Changed" />
+        <RadioButton x:Name="rbGecikmis" GroupName="durum" Content="Gecikmiş"
+                     IsCheckedChanged="Filtre_Changed" />
+        <RadioButton x:Name="rbTumu" GroupName="durum" Content="Tüm kayıtlar"
+                     IsCheckedChanged="Filtre_Changed" />
+      </StackPanel>
+      <TextBox x:Name="txtArama" Grid.Column="1" Margin="16,0"
+               PlaceholderText="Ara: kitap, yazar veya üye adı"
+               TextChanged="TxtArama_TextChanged" />
+      <Button x:Name="btnIade" Grid.Column="2" Content="Seçili Kitabı İade Al"
+              Click="BtnIade_Click" IsEnabled="False" />
+    </Grid>
+
+    <TextBlock DockPanel.Dock="Bottom" x:Name="lblSayi" Classes="aciklama" Margin="0,8,0,0" />
+
+    <DataGrid x:Name="dgOduncler" x:DataType="m:Odunc"
+              SelectionChanged="DgOduncler_SelectionChanged">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="No" Binding="{Binding Id, Mode=OneWay}" Width="62" />
+        <DataGridTextColumn Header="Kitap" Binding="{Binding KitapAdi, Mode=OneWay}" Width="2*" />
+        <DataGridTextColumn Header="Üye" Binding="{Binding UyeAdSoyad, Mode=OneWay}" Width="1.4*" />
+        <DataGridTextColumn Header="Ödünç Tarihi" Binding="{Binding OduncTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="125" />
+        <DataGridTextColumn Header="Son Teslim" Binding="{Binding SonTeslimTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="105" />
+        <DataGridTextColumn Header="İade Tarihi" Binding="{Binding IadeTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="105" />
+        <DataGridTemplateColumn Header="Durum" Width="140" SortMemberPath="Durum">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="m:Odunc">
+              <TextBlock Classes="durum" Classes.iade="{Binding IadeEdildi}" Classes.gecikmis="{Binding Gecikmis}"
+                         Text="{Binding Durum}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="Gecikme (gün)" Binding="{Binding GecikmeGunu, Mode=OneWay}" Width="125" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</f:TemelForm>

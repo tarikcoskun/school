@@ -1,0 +1,158 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:KutuphaneOtomasyonu.Formlar"
+             xmlns:m="using:KutuphaneOtomasyonu.Modeller"
+             x:Class="KutuphaneOtomasyonu.Formlar.Form5_Raporlar">
+
+  <f:TemelForm.Styles>
+    <Style Selector="ProgressBar.cubuk">
+      <Setter Property="Height" Value="10" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Margin" Value="10,0" />
+      <Setter Property="Maximum" Value="100" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="WrapPanel.filtreler > StackPanel">
+      <Setter Property="Margin" Value="0,0,12,6" />
+    </Style>
+  </f:TemelForm.Styles>
+
+  <DockPanel Margin="20">
+
+    <!-- Filtreler -->
+    <Border DockPanel.Dock="Top" Classes="panel" Margin="0,0,0,14">
+      <StackPanel>
+        <WrapPanel Classes="filtreler">
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Başlangıç" />
+            <CalendarDatePicker x:Name="dpBaslangic" Width="140"
+                                SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy" PlaceholderText="gg.aa.yyyy"
+                                SelectedDateChanged="Tarih_Changed" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Bitiş" />
+            <CalendarDatePicker x:Name="dpBitis" Width="140"
+                                SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy" PlaceholderText="gg.aa.yyyy"
+                                SelectedDateChanged="Tarih_Changed" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Üye" />
+            <ComboBox x:Name="cmbUye" Width="180" SelectionChanged="Secim_Changed" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Kategori" />
+            <ComboBox x:Name="cmbKategori" Width="140" SelectionChanged="Secim_Changed" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Durum" />
+            <ComboBox x:Name="cmbDurum" Width="160" SelectionChanged="Secim_Changed" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Kitap / yazar / üye ara" />
+            <TextBox x:Name="txtArama" Width="165" TextChanged="TxtArama_TextChanged" />
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="etiket" Text="Listede ilk" />
+            <NumericUpDown x:Name="nudAdet" Width="105" Minimum="1" Maximum="100" Value="10"
+                           Increment="1" FormatString="0" ValueChanged="NudAdet_ValueChanged" />
+          </StackPanel>
+        </WrapPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+          <TextBlock Classes="aciklama" Text="Hızlı tarih:" VerticalAlignment="Center" />
+          <Button Content="Son 30 gün" Click="BtnSon30_Click" />
+          <Button Content="Son 3 ay" Click="BtnSon3Ay_Click" />
+          <Button Content="Bu yıl" Click="BtnBuYil_Click" />
+          <Button Content="Tüm zamanlar" Click="BtnTumZamanlar_Click" />
+          <Button Content="Filtreleri Temizle" Click="BtnTemizle_Click" Margin="16,0,0,0" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Seçili filtreye göre özet -->
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="2,0,0,12">
+      <TextBlock x:Name="lblOzet" />
+      <TextBlock x:Name="lblEnCokKitap" />
+    </StackPanel>
+
+    <TabControl x:Name="tabRaporlar">
+
+      <TabItem Header="En Çok Ödünç Alınan Kitaplar">
+        <DataGrid x:Name="dgEnCokKitap" x:DataType="m:KitapIstatistik" Margin="0,8,0,0">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Sıra" Binding="{Binding Sira, Mode=OneWay}" Width="70" />
+            <DataGridTextColumn Header="Kitap" Binding="{Binding KitapAdi, Mode=OneWay}" Width="2*" />
+            <DataGridTextColumn Header="Yazar" Binding="{Binding Yazar, Mode=OneWay}" Width="1.4*" />
+            <DataGridTextColumn Header="Kategori" Binding="{Binding Kategori, Mode=OneWay}" Width="110" />
+            <DataGridTextColumn Header="Ödünç Sayısı" Binding="{Binding OduncSayisi, Mode=OneWay}" Width="130" />
+            <DataGridTemplateColumn Header="" Width="1.5*">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="m:KitapIstatistik">
+                  <ProgressBar Classes="cubuk" Value="{Binding Oran}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+      <TabItem Header="En Aktif Üyeler">
+        <DataGrid x:Name="dgEnAktifUye" x:DataType="m:UyeIstatistik" Margin="0,8,0,0">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Sıra" Binding="{Binding Sira, Mode=OneWay}" Width="70" />
+            <DataGridTextColumn Header="Üye" Binding="{Binding UyeAdSoyad, Mode=OneWay}" Width="2*" />
+            <DataGridTextColumn Header="Ödünç Sayısı" Binding="{Binding OduncSayisi, Mode=OneWay}" Width="130" />
+            <DataGridTextColumn Header="Gecikmeli" Binding="{Binding GecikmeSayisi, Mode=OneWay}" Width="95" />
+            <DataGridTemplateColumn Header="" Width="2*">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="m:UyeIstatistik">
+                  <ProgressBar Classes="cubuk" Value="{Binding Oran}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+      <TabItem Header="Kategori Dağılımı">
+        <DataGrid x:Name="dgKategori" x:DataType="m:KategoriIstatistik" Margin="0,8,0,0">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Kategori" Binding="{Binding Kategori, Mode=OneWay}" Width="1.5*" />
+            <DataGridTextColumn Header="Ödünç Sayısı" Binding="{Binding OduncSayisi, Mode=OneWay}" Width="130" />
+            <DataGridTextColumn Header="Oran" Binding="{Binding YuzdeMetni, Mode=OneWay}" Width="80" SortMemberPath="Yuzde" />
+            <DataGridTemplateColumn Header="" Width="2*">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="m:KategoriIstatistik">
+                  <ProgressBar Classes="cubuk" Value="{Binding Yuzde}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+
+      <TabItem Header="Ödünç Hareketleri">
+        <DataGrid x:Name="dgHareketler" x:DataType="m:Odunc" Margin="0,8,0,0">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="No" Binding="{Binding Id, Mode=OneWay}" Width="62" />
+            <DataGridTextColumn Header="Kitap" Binding="{Binding KitapAdi, Mode=OneWay}" Width="2*" />
+            <DataGridTextColumn Header="Kategori" Binding="{Binding Kategori, Mode=OneWay}" Width="100" />
+            <DataGridTextColumn Header="Üye" Binding="{Binding UyeAdSoyad, Mode=OneWay}" Width="1.4*" />
+            <DataGridTextColumn Header="Ödünç Tarihi" Binding="{Binding OduncTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="125" />
+            <DataGridTextColumn Header="Son Teslim" Binding="{Binding SonTeslimTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="105" />
+            <DataGridTextColumn Header="İade Tarihi" Binding="{Binding IadeTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="105" />
+            <DataGridTemplateColumn Header="Durum" Width="140" SortMemberPath="Durum">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate x:DataType="m:Odunc">
+                  <TextBlock Classes="durum" Classes.iade="{Binding IadeEdildi}" Classes.gecikmis="{Binding Gecikmis}"
+                             Text="{Binding Durum}" />
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn Header="Gecikme (gün)" Binding="{Binding GecikmeGunu, Mode=OneWay}" Width="115" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</f:TemelForm>

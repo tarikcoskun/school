@@ -1,0 +1,80 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="using:KutuphaneOtomasyonu.Modeller"
+        x:Class="KutuphaneOtomasyonu.Formlar.Form1_AnaForm"
+        Title="Kütüphane Otomasyon Sistemi"
+        Width="1200" Height="760" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Opened="Form_Opened">
+
+  <DockPanel>
+
+    <!-- Durum çubuğu -->
+    <Border DockPanel.Dock="Bottom" Background="#F6F7F9" BorderBrush="#E1E4E8" BorderThickness="0,1,0,0" Padding="16,5">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="lblOzet" FontSize="12" />
+        <TextBlock x:Name="lblTarih" Grid.Column="1" FontSize="12" Classes="aciklama" />
+      </Grid>
+    </Border>
+
+    <!-- Üst çubuk: ana sayfada form butonları, bir form açıkken Geri butonu ve başlık -->
+    <Border DockPanel.Dock="Top" Background="#F6F7F9" BorderBrush="#E1E4E8" BorderThickness="0,0,0,1" Padding="16,8">
+      <Panel>
+        <StackPanel x:Name="anaCubuk" Orientation="Horizontal" Spacing="8">
+          <Button x:Name="btnKitap" Content="Kitap İşlemleri" Click="BtnKitap_Click" />
+          <Button x:Name="btnUye" Content="Üye İşlemleri" Click="BtnUye_Click" />
+          <Button x:Name="btnOdunc" Content="Ödünç İşlemleri" Click="BtnOdunc_Click" />
+          <Button x:Name="btnRapor" Content="Raporlar" Click="BtnRapor_Click" />
+        </StackPanel>
+        <StackPanel x:Name="ustCubuk" Orientation="Horizontal" Spacing="14" IsVisible="False">
+          <Button x:Name="btnGeri" Content="Geri" Click="BtnGeri_Click" />
+          <TextBlock x:Name="lblSayfaBasligi" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+      </Panel>
+    </Border>
+
+    <Panel>
+      <!-- Formlar (kitap, üye, ödünç, rapor) burada gösterilir -->
+      <ContentControl x:Name="sayfaAlani" IsVisible="False" />
+
+      <!-- Ana sayfa -->
+      <Grid x:Name="anaSayfa" ColumnDefinitions="*,16,1.4*" Margin="16">
+        <DockPanel Grid.Column="0">
+          <TextBlock DockPanel.Dock="Top" Classes="bolumBaslik" Text="Teslimi gecikmiş kitaplar" />
+          <Panel>
+            <DataGrid x:Name="dgGecikmis" x:DataType="m:Odunc" CanUserSortColumns="False">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="Kitap" Binding="{Binding KitapAdi, Mode=OneWay}" Width="1.4*" />
+                <DataGridTextColumn Header="Üye" Binding="{Binding UyeAdSoyad, Mode=OneWay}" Width="*" />
+                <DataGridTextColumn Header="Son Teslim" Binding="{Binding SonTeslimTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="105" />
+                <DataGridTextColumn Header="Gecikme" Binding="{Binding GecikmeGunu, Mode=OneWay, StringFormat='{}{0} gün'}" Width="100" />
+              </DataGrid.Columns>
+            </DataGrid>
+            <TextBlock x:Name="lblGecikmisYok" Classes="aciklama" IsVisible="False"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Text="Gecikmiş kitap yok." />
+          </Panel>
+        </DockPanel>
+
+        <DockPanel Grid.Column="2">
+          <TextBlock DockPanel.Dock="Top" Classes="bolumBaslik" Text="Son ödünç işlemleri" />
+          <DataGrid x:Name="dgSonIslemler" x:DataType="m:Odunc" CanUserSortColumns="False">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Kitap" Binding="{Binding KitapAdi, Mode=OneWay}" Width="1.5*" />
+              <DataGridTextColumn Header="Üye" Binding="{Binding UyeAdSoyad, Mode=OneWay}" Width="*" />
+              <DataGridTextColumn Header="Tarih" Binding="{Binding OduncTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="100" />
+              <DataGridTemplateColumn Header="Durum" Width="135">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="m:Odunc">
+                    <TextBlock Classes="durum" Classes.iade="{Binding IadeEdildi}" Classes.gecikmis="{Binding Gecikmis}"
+                               Text="{Binding Durum}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </Grid>
+    </Panel>
+  </DockPanel>
+</Window>

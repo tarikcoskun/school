@@ -1,0 +1,76 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="KutuphaneOtomasyonu.App"
+             RequestedThemeVariant="Light">
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+    <!-- Sayfa başlıkları -->
+    <Style Selector="TextBlock.baslik">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.aciklama">
+      <Setter Property="Foreground" Value="#666" />
+    </Style>
+    <Style Selector="TextBlock.etiket">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#555" />
+      <Setter Property="Margin" Value="0,6,0,2" />
+    </Style>
+
+    <!-- Kenarlıklı açık gri kutu (form alanları, filtreler) -->
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#F6F7F9" />
+      <Setter Property="BorderBrush" Value="#E1E4E8" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+
+    <Style Selector="Button">
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.genis">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <Style Selector="DataGrid">
+      <Setter Property="BorderBrush" Value="#E1E4E8" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="GridLinesVisibility" Value="Horizontal" />
+      <Setter Property="HorizontalGridLinesBrush" Value="#EEE" />
+      <Setter Property="IsReadOnly" Value="True" />
+      <Setter Property="SelectionMode" Value="Single" />
+      <Setter Property="CanUserResizeColumns" Value="True" />
+    </Style>
+
+    <!-- Ödünç durum renkleri (Classes.gecikmis="{Binding Gecikmis}" ile bağlanır) -->
+    <Style Selector="TextBlock.durum">
+      <Setter Property="Foreground" Value="#1565C0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Margin" Value="12,0" />
+    </Style>
+    <Style Selector="TextBlock.durum.iade">
+      <Setter Property="Foreground" Value="#2E7D32" />
+    </Style>
+    <Style Selector="TextBlock.durum.gecikmis">
+      <Setter Property="Foreground" Value="#C62828" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="10,0" />
+    </Style>
+
+    <!-- Liste başlıkları -->
+    <Style Selector="TextBlock.bolumBaslik">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+  </Application.Styles>
+</Application>

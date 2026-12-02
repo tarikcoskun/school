@@ -1,0 +1,61 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:KutuphaneOtomasyonu.Formlar"
+             xmlns:m="using:KutuphaneOtomasyonu.Modeller"
+             x:Class="KutuphaneOtomasyonu.Formlar.Form3_UyeIslemleri">
+
+  <DockPanel Margin="20">
+
+    <!-- Sağ: üye bilgileri -->
+    <Border DockPanel.Dock="Right" Classes="panel" Width="290" Margin="16,0,0,0">
+      <StackPanel>
+        <TextBlock x:Name="lblMod" FontSize="16" FontWeight="SemiBold" Text="Yeni Üye Kaydı" />
+
+        <TextBlock Classes="etiket" Text="Ad *" />
+        <TextBox x:Name="txtAd" />
+
+        <TextBlock Classes="etiket" Text="Soyad *" />
+        <TextBox x:Name="txtSoyad" />
+
+        <TextBlock Classes="etiket" Text="Telefon" />
+        <TextBox x:Name="txtTelefon" PlaceholderText="05xx xxx xx xx" />
+
+        <TextBlock Classes="etiket" Text="E-posta" />
+        <TextBox x:Name="txtEposta" PlaceholderText="ornek@mail.com" />
+
+        <TextBlock x:Name="lblKayitTarihi" Classes="aciklama" FontSize="12" Margin="0,10,0,0" />
+
+        <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,8,Auto" Margin="0,16,0,0">
+          <Button x:Name="btnEkle" Grid.Row="0" Grid.Column="0" Classes="genis accent"
+                  Content="Kaydet" Click="BtnEkle_Click" />
+          <Button x:Name="btnGuncelle" Grid.Row="0" Grid.Column="2" Classes="genis"
+                  Content="Güncelle" Click="BtnGuncelle_Click" IsEnabled="False" />
+          <Button x:Name="btnSil" Grid.Row="2" Grid.Column="0" Classes="genis"
+                  Content="Sil" Click="BtnSil_Click" IsEnabled="False" />
+          <Button x:Name="btnTemizle" Grid.Row="2" Grid.Column="2" Classes="genis"
+                  Content="Temizle" Click="BtnTemizle_Click" />
+        </Grid>
+
+      </StackPanel>
+    </Border>
+
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+      <TextBox x:Name="txtArama" Grid.Column="0"
+               PlaceholderText="Ara: ad soyad, telefon, e-posta veya üye no"
+               TextChanged="TxtArama_TextChanged" />
+      <TextBlock x:Name="lblSayi" Grid.Column="1" Classes="aciklama"
+                 VerticalAlignment="Center" Margin="12,0,0,0" />
+    </Grid>
+
+    <DataGrid x:Name="dgUyeler" x:DataType="m:Uye" SelectionChanged="DgUyeler_SelectionChanged">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="No" Binding="{Binding Id, Mode=OneWay}" Width="62" />
+        <DataGridTextColumn Header="Ad Soyad" Binding="{Binding AdSoyad, Mode=OneWay}" Width="1.5*" />
+        <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon, Mode=OneWay}" Width="130" />
+        <DataGridTextColumn Header="E-posta" Binding="{Binding Eposta, Mode=OneWay}" Width="2*" />
+        <DataGridTextColumn Header="Kayıt Tarihi" Binding="{Binding KayitTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="118" />
+        <DataGridTextColumn Header="Elindeki" Binding="{Binding AktifOduncSayisi, Mode=OneWay}" Width="90" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</f:TemelForm>
