@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akort Müzik güvenli ödeme.">
+  <title>Ödeme · Akort Müzik</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #66666e;
+      --line: #e4e4e7;
+      --soft: #f4f4f5;
+      --accent: #1f3a5f;
+      --accent-dark: #172c48;
+      --ok: #2f6b3a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 6px;
+      --wrap: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+    /* Duyuru şeridi + navbar */
+    .duyuru { background: var(--ink); color: #f4f4f5; font-size: 13px; text-align: center; padding: 9px 16px; }
+    .duyuru strong { font-weight: 600; }
+    .navbar { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .navbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+    .logo { display: flex; align-items: baseline; gap: 8px; }
+    .logo-ad { font-family: var(--serif); font-size: 26px; letter-spacing: -0.02em; }
+    .logo-alt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .nav-linkler { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .nav-linkler a:not(.sepet-btn) { color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .15s; }
+    .nav-linkler a:not(.sepet-btn):hover, .nav-linkler a.aktif:not(.sepet-btn) { color: var(--ink); border-bottom-color: var(--accent); }
+    .nav-linkler .sepet-btn { position: relative; color: var(--ink); display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 15px; transition: border-color .15s; }
+    .nav-linkler .sepet-btn:hover, .nav-linkler .sepet-btn.aktif { border-color: var(--ink); }
+    .sepet-btn svg { width: 18px; height: 18px; }
+    #sepet-sayac { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Butonlar */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius); padding: 11px 20px; font-size: 15px; font-weight: 500; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; transition: background .15s, border-color .15s, color .15s; }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-cizgi { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-cizgi:hover { background: transparent; border-color: var(--ink); }
+    .btn-vurgu { background: var(--accent); border-color: var(--accent); }
+    .btn-vurgu:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* Fiyat, puan, rozetler */
+    .fiyat { font-size: 18px; font-weight: 600; }
+    .eski { color: var(--muted); text-decoration: line-through; font-size: 14px; margin-left: 8px; font-weight: 400; }
+    .yildiz { color: var(--ink); letter-spacing: 1px; font-size: 14px; }
+    .puan-no { color: var(--muted); font-size: 13px; margin-left: 4px; }
+    .rozet { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: var(--accent); color: #fff; }
+    .stok-uyari { color: var(--accent); font-size: 13px; font-weight: 600; }
+    .stok-yok { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+    /* Footer */
+    footer { background: var(--ink); color: #c4c4cc; margin-top: 96px; font-size: 14px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 40px; padding: 56px 24px 40px; }
+    footer h4 { color: #fff; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+    footer .logo-ad { color: #fff; }
+    footer p { max-width: 320px; margin-top: 12px; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer a:hover { color: #fff; }
+    .footer-alt { border-top: 1px solid #2e2e33; padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8e8e96; }
+
+    @media (max-width: 760px) {
+      .navbar .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+      .nav-linkler { gap: 18px; font-size: 14px; width: 100%; justify-content: space-between; }
+      .logo-alt { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+    }
+
+
+    .sayfa-bas { padding: 56px 0 32px; }
+    .sayfa-bas h1 { font-size: clamp(34px, 4.5vw, 48px); margin-bottom: 8px; }
+    .sayfa-bas p { color: var(--muted); }
+    .duzen { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+    .kutu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .kutu h2 { font-size: 22px; margin-bottom: 18px; }
+    .ozet { position: sticky; top: 92px; }
+    .ozet-satir { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px; }
+    .ozet-satir span:first-child { color: var(--muted); }
+    .ozet-satir.indirim span:last-child { color: var(--ok); }
+    .ozet-not { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+    .ozet-genel { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 16px; }
+    .ozet-genel span { font-weight: 600; }
+    .ozet-genel strong { font-size: 26px; font-weight: 600; }
+    .kdv-not { font-size: 12px; color: var(--muted); text-align: right; margin-top: 2px; }
+    .alan { margin-bottom: 6px; }
+    .alan label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .alan input, .alan textarea { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 11px 13px; transition: border-color .15s; }
+    .alan textarea { min-height: 88px; resize: vertical; }
+    .alan input:focus, .alan textarea:focus { outline: none; border-color: var(--accent); }
+    .alan.hatali input, .alan.hatali textarea { border-color: #b3261e; }
+    .hata { color: #b3261e; font-size: 13px; margin-top: 4px; min-height: 20px; }
+    .bos { text-align: center; padding: 80px 16px; border: 1px dashed var(--line); border-radius: var(--radius); }
+    .bos h2 { font-size: 30px; margin-bottom: 10px; }
+    .bos p { color: var(--muted); margin-bottom: 24px; }
+    @media (max-width: 960px) {
+      .duzen { grid-template-columns: minmax(0, 1fr); }
+      .ozet { position: static; }
+    }
+
+    .bolum-form + .bolum-form { margin-top: 24px; }
+    .izgara { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+    .izgara .tam { grid-column: 1 / -1; }
+
+    /* Sanal kredi kartı */
+    .kart-sahne { perspective: 1200px; width: 100%; max-width: 380px; aspect-ratio: 1.586; margin: 4px auto 28px; }
+    .kart-onizleme { position: relative; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+    .kart-onizleme.cevrik { transform: rotateY(180deg); }
+    .kart-yuz { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; color: #fff; background: var(--accent); box-shadow: 0 14px 30px rgba(24,24,27,.18); overflow: hidden; }
+    .kart-on { padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .kart-ust { display: flex; justify-content: space-between; align-items: center; }
+    .kart-cip { width: 44px; height: 32px; border-radius: 6px; background: #d6d9de; position: relative; }
+    .kart-cip::after { content: ""; position: absolute; inset: 7px 10px; border: 1px solid #aeb3ba; border-radius: 3px; }
+    .kart-marka { font-family: var(--serif); font-size: 20px; letter-spacing: .04em; opacity: .9; }
+    .kart-no { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: clamp(17px, 3.6vw, 22px); letter-spacing: .08em; word-spacing: .2em; }
+    .kart-alt { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .kart-alt small { display: block; font-size: 10px; opacity: .65; margin-bottom: 2px; letter-spacing: .06em; }
+    .kart-alt .isim { text-transform: uppercase; max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kart-arka { transform: rotateY(180deg); }
+    .kart-serit { height: 46px; background: #10203a; margin-top: 28px; }
+    .kart-imza { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 22px 26px 0; }
+    .kart-imza div { flex: 1; height: 38px; background: repeating-linear-gradient(90deg, #f4f4f5 0 8px, #e4e4e7 8px 16px); border-radius: 3px; }
+    .kart-imza span { background: #fff; color: #18181b; font-family: "SF Mono", Menlo, monospace; padding: 8px 12px; border-radius: 3px; min-width: 58px; text-align: center; }
+    .kart-arka p { font-size: 11px; opacity: .65; margin: 16px 26px 0; }
+
+    .ozet-urunler { list-style: none; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .ozet-urunler li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding-bottom: 14px; font-size: 14px; }
+    .ozet-urunler img { width: 56px; height: 40px; object-fit: cover; border-radius: 4px; background: var(--soft); }
+    .ozet-urunler small { display: block; color: var(--muted); }
+    .ozet .btn-onay { width: 100%; height: 50px; margin-top: 20px; }
+    .guvenli { font-size: 12px; color: var(--muted); text-align: center; margin-top: 10px; }
+
+    /* Onay fişi */
+    .onay { max-width: 720px; margin: 0 auto; padding-top: 56px; }
+    .onay-bas { text-align: center; margin-bottom: 32px; }
+    .onay-isaret { width: 56px; height: 56px; border-radius: 50%; background: #e8f1ea; color: var(--ok); display: grid; place-items: center; font-size: 26px; margin: 0 auto 18px; }
+    .onay-bas h1 { font-size: clamp(32px, 4.5vw, 44px); margin-bottom: 8px; }
+    .onay-bas p { color: var(--muted); }
+    .siparis-no { display: inline-block; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 22px; font-weight: 600; color: var(--accent); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 18px; margin-top: 18px; background: var(--surface); }
+    .fis { padding: 0; }
+    .fis-blok { padding: 22px 28px; border-bottom: 1px solid var(--line); }
+    .fis-blok:last-child { border-bottom: 0; }
+    .fis-blok h3 { font-size: 17px; margin-bottom: 10px; }
+    .fis-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 15px; }
+    .fis-iki p { color: var(--muted); }
+    .fis-iki strong { color: var(--ink); font-weight: 500; display: block; }
+    .fis-urun { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; }
+    .fis-urun span:first-child { color: var(--muted); }
+    .onay-aksiyon { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .izgara, .fis-iki { grid-template-columns: 1fr; }
+      .fis-blok { padding: 20px; }
+      .kutu { padding: 22px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="duyuru"><strong>Kasım fırsatları:</strong> seçili gitar ve amfilerde %15'e varan indirim · 1.500 TL üzeri ücretsiz kargo</div>
+  <header class="navbar">
+    <div class="wrap">
+      <a href="index.html" class="logo" aria-label="Akort Müzik ana sayfa">
+        <span class="logo-ad">Akort</span><span class="logo-alt">Müzik</span>
+      </a>
+      <nav class="nav-linkler">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="contact.html">İletişim</a>
+        <a href="cart.html" class="sepet-btn" aria-label="Sepetim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          Sepetim <span id="sepet-sayac">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="odeme-alani">
+    <section class="sayfa-bas">
+      <h1>Ödeme</h1>
+      <p>Teslimat ve kart bilgilerinizi girerek siparişinizi tamamlayın.</p>
+    </section>
+    <form class="duzen" id="odeme-formu" novalidate>
+      <div>
+        <section class="kutu bolum-form">
+          <h2>Teslimat adresi</h2>
+          <div class="izgara">
+            <div class="alan"><label for="ad">Ad Soyad</label><input id="ad" autocomplete="name"><div class="hata" id="ad-hata"></div></div>
+            <div class="alan"><label for="telefon">Telefon</label><input id="telefon" type="tel" inputmode="numeric" placeholder="05XX XXX XX XX" autocomplete="tel" maxlength="14"><div class="hata" id="telefon-hata"></div></div>
+            <div class="alan"><label for="il">İl</label><input id="il" autocomplete="address-level1"><div class="hata" id="il-hata"></div></div>
+            <div class="alan"><label for="ilce">İlçe</label><input id="ilce" autocomplete="address-level2"><div class="hata" id="ilce-hata"></div></div>
+            <div class="alan tam"><label for="adres">Açık adres</label><textarea id="adres" autocomplete="street-address" placeholder="Mahalle, cadde/sokak, bina ve daire no"></textarea><div class="hata" id="adres-hata"></div></div>
+          </div>
+        </section>
+
+        <section class="kutu bolum-form">
+          <h2>Kart bilgileri</h2>
+          <div class="kart-sahne">
+            <div class="kart-onizleme" id="kart-onizleme">
+              <div class="kart-yuz kart-on">
+                <div class="kart-ust"><div class="kart-cip"></div><span class="kart-marka" id="onizleme-marka">Akort</span></div>
+                <div class="kart-no" id="onizleme-no">#### #### #### ####</div>
+                <div class="kart-alt">
+                  <div><small>Kart sahibi</small><div class="isim" id="onizleme-isim">AD SOYAD</div></div>
+                  <div><small>Son kul.</small><div id="onizleme-skt">AA/YY</div></div>
+                </div>
+              </div>
+              <div class="kart-yuz kart-arka">
+                <div class="kart-serit"></div>
+                <div class="kart-imza"><div></div><span id="onizleme-cvv">•••</span></div>
+                <p>Bu kart yalnızca bir önizlemedir. Bilgileriniz hiçbir yere gönderilmez.</p>
+              </div>
+            </div>
+          </div>
+          <div class="izgara">
+            <div class="alan tam"><label for="kartno">Kart numarası</label><input id="kartno" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19"><div class="hata" id="kartno-hata"></div></div>
+            <div class="alan tam"><label for="kartisim">Kart üzerindeki isim</label><input id="kartisim" autocomplete="cc-name"><div class="hata" id="kartisim-hata"></div></div>
+            <div class="alan"><label for="skt">Son kullanma tarihi</label><input id="skt" inputmode="numeric" autocomplete="cc-exp" placeholder="AA/YY" maxlength="5"><div class="hata" id="skt-hata"></div></div>
+            <div class="alan"><label for="cvv">CVV</label><input id="cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="3"><div class="hata" id="cvv-hata"></div></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="kutu ozet" id="odeme-ozet"></aside>
+    </form>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <span class="logo-ad">Akort</span>
+        <p>Gitardan stüdyo ekipmanına, 1998'den beri müzisyenlerin yanında. Her enstrüman satıştan önce atölyemizde kontrol edilir ve ayarlanır.</p>
+      </div>
+      <div>
+        <h4>Mağaza</h4>
+        <ul>
+          <li><a href="index.html#urunler">Tüm ürünler</a></li>
+          <li><a href="index.html?kategori=Elektro%20Gitar#urunler">Elektro gitar</a></li>
+          <li><a href="index.html?kategori=Klavye%20%26%20Piyano#urunler">Klavye & piyano</a></li>
+          <li><a href="index.html?kategori=St%C3%BCdyo%20%26%20Kay%C4%B1t#urunler">Stüdyo & kayıt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Yardım</h4>
+        <ul>
+          <li><a href="contact.html#sss">Sıkça sorulanlar</a></li>
+          <li><a href="contact.html#bilgi">Kargo & iade</a></li>
+          <li><a href="contact.html#bilgi">Garanti</a></li>
+          <li><a href="contact.html#form">Bize yazın</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Mağazamız</h4>
+        <ul>
+          <li>Kemeraltı Cad. No: 24, Karaköy, İstanbul</li>
+          <li>Pzt–Cmt 10:00–20:00</li>
+          <li>0212 555 01 98</li>
+          <li>destek@akortmuzik.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-alt">
+      <span>© 2026 Akort Müzik. Tüm hakları saklıdır.</span>
+      <span>Güvenli ödeme · 2 yıl garanti · 30 gün iade</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+
+    // ---------- Sayfa yardımcıları (sepet mantığı app.js içinde) ----------
+    let urunlerPromise = null;
+
+    function urunleriGetir() {
+      if (!urunlerPromise) {
+        urunlerPromise = fetch("products.json").then((yanit) => {
+          if (!yanit.ok) throw new Error("products.json okunamadı");
+          return yanit.json();
+        });
+      }
+      return urunlerPromise;
+    }
+
+    function yildizlar(puan) {
+      const tam = Math.round(puan);
+      return "★".repeat(tam) + "☆".repeat(5 - tam);
+    }
+
+    function indirimOrani(urun) {
+      if (!urun.eski_fiyat || urun.eski_fiyat <= urun.fiyat) return 0;
+      return Math.round((1 - urun.fiyat / urun.eski_fiyat) * 100);
+    }
+
+
+    // ---------- Ödeme sayfası ----------
+    const form = document.getElementById("odeme-formu");
+    const ozetKutusu = document.getElementById("odeme-ozet");
+    const kart = document.getElementById("kart-onizleme");
+    const $ = (id) => document.getElementById(id);
+
+    function ozetiCiz() {
+      const o = siparisOzeti();
+      if (o.sepet.length === 0) {
+        document.getElementById("odeme-alani").innerHTML = `<section class="sayfa-bas"><h1>Ödeme</h1></section>
+          <section class="bos"><h2>Sepetiniz şu an boş</h2><p>Ödeme yapabilmek için önce sepetinize ürün ekleyin.</p>
+          <a class="btn" href="index.html#urunler">Alışverişe Dön</a></section>`;
+        return;
+      }
+      ozetKutusu.innerHTML = `
+        <h2>Sipariş özeti</h2>
+        <ul class="ozet-urunler">${o.sepet.map((k) => `<li><img src="${k.gorsel}" alt="">
+          <div>${kacis(k.ad)}<small>${k.adet} adet × ${tl(k.fiyat)}</small></div><span>${tl(k.fiyat * k.adet)}</span></li>`).join("")}</ul>
+        <div class="ozet-satir"><span>Ara toplam</span><span>${tl(o.araToplam)}</span></div>
+        ${o.indirim ? `<div class="ozet-satir indirim"><span>İndirim (${o.kupon})</span><span>−${tl(o.indirim)}</span></div>` : ""}
+        <div class="ozet-satir"><span>Kargo</span><span>${o.kargo === 0 ? "Ücretsiz" : tl(o.kargo)}</span></div>
+        <div class="ozet-satir"><span>KDV (%20)</span><span>${tl(o.kdv)}</span></div>
+        <div class="ozet-genel"><span>Genel toplam</span><strong>${tl(o.genelToplam)}</strong></div>
+        <button class="btn btn-onay" type="submit">Siparişi Onayla</button>
+        <p class="guvenli">Sepeti düzenlemek için <a href="cart.html" style="text-decoration:underline">Sepetim</a> sayfasına dönün.</p>`;
+    }
+
+    // ----- Giriş biçimlendirme ve canlı kart önizlemesi -----
+    function kartMarkasi(no) {
+      if (/^4/.test(no)) return "VISA";
+      if (/^(5[1-5]|2[2-7])/.test(no)) return "Mastercard";
+      if (/^9792/.test(no)) return "Troy";
+      if (/^3[47]/.test(no)) return "Amex";
+      return "Akort";
+    }
+
+    $("kartno").addEventListener("input", (e) => {
+      const rakam = e.target.value.replace(/\D/g, "").slice(0, 16);
+      e.target.value = rakam.replace(/(\d{4})(?=\d)/g, "$1 ");
+      const dolu = rakam.padEnd(16, "#");
+      $("onizleme-no").textContent = dolu.replace(/(.{4})(?=.)/g, "$1 ");
+      $("onizleme-marka").textContent = kartMarkasi(rakam);
+    });
+
+    $("kartisim").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ\s.'-]/g, "");
+      $("onizleme-isim").textContent = e.target.value.trim().toLocaleUpperCase("tr-TR") || "AD SOYAD";
+    });
+
+    $("skt").addEventListener("input", (e) => {
+      let r = e.target.value.replace(/\D/g, "").slice(0, 4);
+      if (r.length >= 3) r = r.slice(0, 2) + "/" + r.slice(2);
+      e.target.value = r;
+      const d = r.replace("/", "");
+      $("onizleme-skt").textContent = d ? `${d.slice(0, 2).padEnd(2, "_")}/${d.slice(2).padEnd(2, "_")}` : "AA/YY";
+    });
+
+    $("cvv").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
+      $("onizleme-cvv").textContent = e.target.value.padEnd(3, "•");
+    });
+    $("cvv").addEventListener("focus", () => kart.classList.add("cevrik"));
+    $("cvv").addEventListener("blur", () => kart.classList.remove("cevrik"));
+
+    $("telefon").addEventListener("input", (e) => {
+      const r = e.target.value.replace(/\D/g, "").slice(0, 11);
+      const parcalar = [r.slice(0, 4), r.slice(4, 7), r.slice(7, 9), r.slice(9, 11)].filter(Boolean);
+      e.target.value = parcalar.join(" ");
+    });
+
+    // ----- Doğrulama -----
+    function sktGecerliMi(deger) {
+      const m = /^(\d{2})\/(\d{2})$/.exec(deger);
+      if (!m) return "Son kullanma tarihini AA/YY biçiminde girin.";
+      const ay = Number(m[1]), yil = 2000 + Number(m[2]);
+      if (ay < 1 || ay > 12) return "Ay 01 ile 12 arasında olmalı.";
+      const simdi = new Date();
+      if (yil < simdi.getFullYear() || (yil === simdi.getFullYear() && ay < simdi.getMonth() + 1)) return "Kartınızın süresi dolmuş.";
+      return "";
+    }
+
+    const kurallar = {
+      ad: (d) => !d ? "Ad Soyad alanı boş bırakılamaz." : d.split(/\s+/).length < 2 ? "Lütfen adınızı ve soyadınızı girin." : "",
+      telefon: (d) => !d ? "Telefon alanı boş bırakılamaz." : !/^05\d{9}$/.test(d.replace(/\s/g, "")) ? "Telefon 05XX XXX XX XX biçiminde olmalı." : "",
+      il: (d) => !d ? "İl alanı boş bırakılamaz." : "",
+      ilce: (d) => !d ? "İlçe alanı boş bırakılamaz." : "",
+      adres: (d) => !d ? "Açık adres boş bırakılamaz." : d.length < 10 ? "Lütfen adresinizi daha ayrıntılı yazın." : "",
+      kartno: (d) => !d ? "Kart numarası boş bırakılamaz." : d.replace(/\s/g, "").length !== 16 ? "Kart numarası 16 haneli olmalı." : "",
+      kartisim: (d) => !d ? "Kart üzerindeki isim boş bırakılamaz." : d.length < 3 ? "Kart üzerindeki ismi eksiksiz girin." : "",
+      skt: (d) => !d ? "Son kullanma tarihi boş bırakılamaz." : sktGecerliMi(d),
+      cvv: (d) => !d ? "CVV boş bırakılamaz." : !/^\d{3}$/.test(d) ? "CVV 3 haneli olmalı." : "",
+    };
+
+    function alaniDenetle(ad) {
+      const girdi = $(ad);
+      const hata = kurallar[ad](girdi.value.trim());
+      $(`${ad}-hata`).textContent = hata;
+      girdi.closest(".alan").classList.toggle("hatali", Boolean(hata));
+      return !hata;
+    }
+
+    Object.keys(kurallar).forEach((ad) => {
+      const girdi = $(ad);
+      girdi.addEventListener("blur", () => { if (girdi.value.trim()) alaniDenetle(ad); });
+      girdi.addEventListener("input", () => { if (girdi.closest(".alan").classList.contains("hatali")) alaniDenetle(ad); });
+    });
+
+    // ----- Sipariş onayı -----
+    function siparisNumarasi() {
+      return `#SP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    function onayFisiniGoster(siparis) {
+      const o = siparis.ozet;
+      document.getElementById("odeme-alani").innerHTML = `
+        <section class="onay">
+          <div class="onay-bas">
+            <div class="onay-isaret">✓</div>
+            <h1>Siparişiniz alındı</h1>
+            <p>Teşekkürler ${kacis(siparis.ad.split(" ")[0])}. Siparişiniz 1–3 iş günü içinde kargoya verilecek.</p>
+            <div class="siparis-no" id="siparis-no">${siparis.no}</div>
+          </div>
+          <div class="kutu fis">
+            <div class="fis-blok fis-iki">
+              <div><h3>Teslimat</h3><p><strong>${kacis(siparis.ad)}</strong>${kacis(siparis.telefon)}<br>${kacis(siparis.adres)}<br>${kacis(siparis.ilce)} / ${kacis(siparis.il)}</p></div>
+              <div><h3>Ödeme</h3><p><strong>${siparis.marka} •••• ${siparis.son4}</strong>${siparis.tarih}</p></div>
+            </div>
+            <div class="fis-blok">
+              <h3>Ürünler</h3>
+              ${o.sepet.map((k) => `<div class="fis-urun"><span>${k.adet} × ${kacis(k.ad)}</span><span>${tl(k.fiyat * k.adet)}</span></div>`).join("")}
+            </div>
+            <div class="fis-blok">
+              <div class="ozet-satir"><span>Ara toplam</span><span>${tl(o.araToplam)}</span></div>
+              ${o.indirim ? `<div class="ozet-satir indirim"><span>İndirim (${o.kupon})</span><span>−${tl(o.indirim)}</span></div>` : ""}
+              <div class="ozet-satir"><span>Kargo</span><span>${o.kargo === 0 ? "Ücretsiz" : tl(o.kargo)}</span></div>
+              <div class="ozet-satir"><span>KDV (%20)</span><span>${tl(o.kdv)}</span></div>
+              <div class="ozet-genel"><span>Ödenen tutar</span><strong>${tl(o.genelToplam)}</strong></div>
+            </div>
+          </div>
+          <div class="onay-aksiyon">
+            <a class="btn" href="index.html">Alışverişe dön</a>
+            <button class="btn btn-cizgi" type="button" onclick="window.print()">Fişi yazdır</button>
+          </div>
+        </section>`;
+      document.querySelectorAll(".bildirim").forEach((b) => b.remove());
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ozet = siparisOzeti();
+      if (ozet.sepet.length === 0) { bildirimGoster("Sepetiniz boş.", "uyari"); return; }
+
+      const sonuclar = Object.keys(kurallar).map(alaniDenetle);
+      if (sonuclar.includes(false)) {
+        bildirimGoster("Lütfen işaretli alanları düzeltin.", "uyari");
+        form.querySelector(".hatali input, .hatali textarea").focus();
+        return;
+      }
+
+      const kartNo = $("kartno").value.replace(/\s/g, "");
+      const siparis = {
+        no: siparisNumarasi(),
+        tarih: new Date().toLocaleString("tr-TR", { dateStyle: "long", timeStyle: "short" }),
+        ad: $("ad").value.trim(),
+        telefon: $("telefon").value.trim(),
+        il: $("il").value.trim(),
+        ilce: $("ilce").value.trim(),
+        adres: $("adres").value.trim(),
+        marka: kartMarkasi(kartNo) === "Akort" ? "Kart" : kartMarkasi(kartNo),
+        son4: kartNo.slice(-4),
+        ozet,
+      };
+
+      sepetiTemizle();
+      onayFisiniGoster(siparis);
+    });
+
+    ozetiCiz();
+
+  </script>
+</body>
+</html>

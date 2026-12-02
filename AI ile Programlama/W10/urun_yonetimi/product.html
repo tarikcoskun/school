@@ -39,10 +39,10 @@
     .logo-ad { font-family: var(--serif); font-size: 26px; letter-spacing: -0.02em; }
     .logo-alt { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
     .nav-linkler { display: flex; align-items: center; gap: 28px; font-size: 15px; }
-    .nav-linkler a { color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .15s; }
-    .nav-linkler a:hover, .nav-linkler a.aktif { color: var(--ink); border-bottom-color: var(--accent); }
-    .sepet-btn { position: relative; display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 15px; transition: border-color .15s; }
-    .sepet-btn:hover { border-color: var(--ink); }
+    .nav-linkler a:not(.sepet-btn) { color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .15s; }
+    .nav-linkler a:not(.sepet-btn):hover, .nav-linkler a.aktif:not(.sepet-btn) { color: var(--ink); border-bottom-color: var(--accent); }
+    .nav-linkler .sepet-btn { position: relative; color: var(--ink); display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: 15px; transition: border-color .15s; }
+    .nav-linkler .sepet-btn:hover, .nav-linkler .sepet-btn.aktif { border-color: var(--ink); }
     .sepet-btn svg { width: 18px; height: 18px; }
     #sepet-sayac { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
 
@@ -73,29 +73,6 @@
     footer ul { list-style: none; display: grid; gap: 8px; }
     footer a:hover { color: #fff; }
     .footer-alt { border-top: 1px solid #2e2e33; padding: 18px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: #8e8e96; }
-
-    /* Sepet paneli */
-    .perde { position: fixed; inset: 0; background: rgba(24,24,27,.35); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 40; }
-    .perde.acik { opacity: 1; pointer-events: auto; }
-    .sepet-panel { position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%); background: var(--surface); z-index: 50; transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; }
-    .sepet-panel.acik { transform: none; }
-    .sepet-bas { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; border-bottom: 1px solid var(--line); }
-    .sepet-bas h2 { font-size: 22px; }
-    .kapat { background: none; border: 0; font-size: 26px; line-height: 1; cursor: pointer; color: var(--muted); }
-    .sepet-liste { flex: 1; overflow-y: auto; padding: 8px 24px; }
-    .sepet-satir { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: center; }
-    .sepet-satir img { width: 64px; height: 48px; object-fit: cover; border-radius: 4px; background: var(--soft); }
-    .sepet-satir .ad { font-size: 14px; font-weight: 500; }
-    .sepet-satir .alt { font-size: 13px; color: var(--muted); }
-    .sil { background: none; border: 0; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline; }
-    .sepet-bos { color: var(--muted); padding: 40px 0; text-align: center; }
-    .sepet-ayak { border-top: 1px solid var(--line); padding: 20px 24px; display: grid; gap: 12px; }
-    .toplam { display: flex; justify-content: space-between; font-size: 17px; }
-    .toplam strong { font-weight: 600; }
-
-    /* Bildirim */
-    .bildirim { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: var(--radius); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 60; }
-    .bildirim.goster { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 760px) {
       .navbar .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; gap: 10px; }
@@ -161,7 +138,7 @@
   </style>
 </head>
 <body>
-  <div class="duyuru"><strong>Kasım fırsatları:</strong> seçili gitar ve amfilerde %15'e varan indirim · 2.000 TL üzeri ücretsiz kargo</div>
+  <div class="duyuru"><strong>Kasım fırsatları:</strong> seçili gitar ve amfilerde %15'e varan indirim · 1.500 TL üzeri ücretsiz kargo</div>
   <header class="navbar">
     <div class="wrap">
       <a href="index.html" class="logo" aria-label="Akort Müzik ana sayfa">
@@ -170,10 +147,10 @@
       <nav class="nav-linkler">
         <a href="index.html">Ana Sayfa</a>
         <a href="contact.html">İletişim</a>
-        <button class="sepet-btn" id="sepet-ac" type="button" aria-label="Sepetim">
+        <a href="cart.html" class="sepet-btn" aria-label="Sepetim">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
           Sepetim <span id="sepet-sayac">0</span>
-        </button>
+        </a>
       </nav>
     </div>
   </header>
@@ -216,31 +193,16 @@
         </ul>
       </div>
     </div>
-    <div class="footer-alt">
+    <div class="wrap footer-alt">
       <span>© 2026 Akort Müzik. Tüm hakları saklıdır.</span>
       <span>Güvenli ödeme · 2 yıl garanti · 30 gün iade</span>
     </div>
   </footer>
 
-  <div class="perde" id="perde"></div>
-  <aside class="sepet-panel" id="sepet-panel" aria-label="Sepet">
-    <div class="sepet-bas">
-      <h2>Sepetim</h2>
-      <button class="kapat" id="sepet-kapat" type="button" aria-label="Kapat">×</button>
-    </div>
-    <div class="sepet-liste" id="sepet-liste"></div>
-    <div class="sepet-ayak">
-      <div class="toplam"><span>Ara toplam</span><strong id="sepet-toplam">0 TL</strong></div>
-      <button class="btn btn-vurgu" id="siparis-btn" type="button">Siparişi tamamla</button>
-      <button class="btn btn-cizgi" id="sepet-temizle" type="button">Sepeti boşalt</button>
-    </div>
-  </aside>
-  <div class="bildirim" id="bildirim" role="status"></div>
-
+  <script src="app.js"></script>
   <script>
 
-    // ---------- Ortak: ürün verisi, sepet, bildirim ----------
-    const SEPET_ANAHTARI = "akort_sepet";
+    // ---------- Sayfa yardımcıları (sepet mantığı app.js içinde) ----------
     let urunlerPromise = null;
 
     function urunleriGetir() {
@@ -253,8 +215,6 @@
       return urunlerPromise;
     }
 
-    const tl = (sayi) => sayi.toLocaleString("tr-TR") + " TL";
-
     function yildizlar(puan) {
       const tam = Math.round(puan);
       return "★".repeat(tam) + "☆".repeat(5 - tam);
@@ -264,102 +224,6 @@
       if (!urun.eski_fiyat || urun.eski_fiyat <= urun.fiyat) return 0;
       return Math.round((1 - urun.fiyat / urun.eski_fiyat) * 100);
     }
-
-    function kacis(metin) {
-      return String(metin).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function sepetiOku() {
-      try { return JSON.parse(localStorage.getItem(SEPET_ANAHTARI)) || {}; }
-      catch { return {}; }
-    }
-
-    function sepetiYaz(sepet) {
-      localStorage.setItem(SEPET_ANAHTARI, JSON.stringify(sepet));
-      sayaciGuncelle();
-      sepetPaneliniCiz();
-    }
-
-    function sepettekiAdet(id) {
-      return sepetiOku()[id] || 0;
-    }
-
-    function sayaciGuncelle() {
-      const toplam = Object.values(sepetiOku()).reduce((a, b) => a + b, 0);
-      document.getElementById("sepet-sayac").textContent = toplam;
-    }
-
-    function sepeteEkle(urun, adet = 1) {
-      const sepet = sepetiOku();
-      const mevcut = sepet[urun.id] || 0;
-      const eklenebilir = Math.min(adet, urun.stok - mevcut);
-      if (eklenebilir <= 0) {
-        bildirimGoster(urun.stok === 0 ? "Bu ürün şu an stokta yok." : "Stoktaki tüm adetler zaten sepetinizde.");
-        return false;
-      }
-      sepet[urun.id] = mevcut + eklenebilir;
-      sepetiYaz(sepet);
-      bildirimGoster(`${eklenebilir} × ${urun.ad} sepete eklendi.`);
-      return true;
-    }
-
-    let bildirimZamanlayici;
-    function bildirimGoster(mesaj) {
-      const kutu = document.getElementById("bildirim");
-      kutu.textContent = mesaj;
-      kutu.classList.add("goster");
-      clearTimeout(bildirimZamanlayici);
-      bildirimZamanlayici = setTimeout(() => kutu.classList.remove("goster"), 2400);
-    }
-
-    async function sepetPaneliniCiz() {
-      const liste = document.getElementById("sepet-liste");
-      const sepet = sepetiOku();
-      const idler = Object.keys(sepet);
-      if (idler.length === 0) {
-        liste.innerHTML = '<p class="sepet-bos">Sepetiniz şu an boş.</p>';
-        document.getElementById("sepet-toplam").textContent = tl(0);
-        return;
-      }
-      let urunler = [];
-      try { urunler = await urunleriGetir(); } catch { return; }
-      let toplam = 0;
-      liste.innerHTML = idler.map((id) => {
-        const urun = urunler.find((u) => u.id === Number(id));
-        if (!urun) return "";
-        toplam += urun.fiyat * sepet[id];
-        return `<div class="sepet-satir">
-          <img src="${urun.gorsel}" alt="">
-          <div><a class="ad" href="product.html?id=${urun.id}">${kacis(urun.ad)}</a>
-            <div class="alt">${sepet[id]} adet × ${tl(urun.fiyat)}</div></div>
-          <button class="sil" data-sil="${urun.id}" type="button">Kaldır</button>
-        </div>`;
-      }).join("");
-      document.getElementById("sepet-toplam").textContent = tl(toplam);
-    }
-
-    function paneliAc(acik) {
-      document.getElementById("sepet-panel").classList.toggle("acik", acik);
-      document.getElementById("perde").classList.toggle("acik", acik);
-    }
-
-    document.getElementById("sepet-ac").addEventListener("click", () => { sepetPaneliniCiz(); paneliAc(true); });
-    document.getElementById("sepet-kapat").addEventListener("click", () => paneliAc(false));
-    document.getElementById("perde").addEventListener("click", () => paneliAc(false));
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") paneliAc(false); });
-    document.getElementById("sepet-liste").addEventListener("click", (e) => {
-      const id = e.target.dataset.sil;
-      if (!id) return;
-      const sepet = sepetiOku();
-      delete sepet[id];
-      sepetiYaz(sepet);
-    });
-    document.getElementById("sepet-temizle").addEventListener("click", () => sepetiYaz({}));
-    document.getElementById("siparis-btn").addEventListener("click", () => {
-      bildirimGoster(Object.keys(sepetiOku()).length ? "Ödeme adımı projenin 2. aşamasında eklenecek." : "Sepetiniz boş.");
-    });
-    window.addEventListener("storage", sayaciGuncelle);
-    sayaciGuncelle();
 
 
     // ---------- Ürün detay sayfası ----------
@@ -464,6 +328,7 @@
       ekle.addEventListener("click", () => {
         if (sepeteEkle(urun, adet)) { adet = 1; guncelle(); }
       });
+      document.addEventListener("sepet-degisti", guncelle);
       guncelle();
     }
 
