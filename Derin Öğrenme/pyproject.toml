@@ -1,0 +1,13 @@
+[project]
+name = "derin-ogrenme"
+version = "0.1.0"
+description = "Derin Öğrenme dersi ödevleri (tüm haftalar bu ortamı kullanır)"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.0",
+    "python-docx>=1.2.0",
+    "scikit-learn",
+    "tensorflow>=2.21.0,<2.22",  # ödevlerde kullanılan sürüm
+]
