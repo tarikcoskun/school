@@ -1,8 +1,25 @@
-*
-!AI ile Programlama/
-!AI ile Programlama/**
-!Derin Öğrenme/
-!Derin Öğrenme/**
-!Nesne Yonelimli Programlama/
-!Nesne Yonelimli Programlama/**
+# Arşiv: yerelde duran, repoya girmeyen eski dersler
+/C Programlama/
+/Otonom Sistemler/
+/SQL/
+/Yapay Zekaya Giris/
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[oc]
+
+# .NET
+bin/
+obj/
+
+# Gizli bilgiler
+.env
+
+# Büyük dosyalar (repoda zaten olanlar etkilenmez)
+*.mov
+*.mp4
+*.npz
+
+# macOS
 .DS_Store
