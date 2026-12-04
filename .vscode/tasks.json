@@ -2,8 +2,6 @@
   "version": "2.0.0",
   "tasks": [
     {
-      // uv run: önce dersin ortamını senkronlar, sonra dosyayı çalıştırır.
-      // uv, dosyanın klasöründen yukarı çıkıp dersin pyproject.toml'unu bulur.
       "label": "uv run: bu dosya",
       "type": "shell",
       "command": "uv run python \"${file}\"",
