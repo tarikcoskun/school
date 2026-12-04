@@ -6,6 +6,14 @@
     { "path": "Yapay Zeka ile Programlama", "envManager": "ms-python.python:venv" },
     { "path": "Veri Bilimi ve Uygulamalı Makine Öğrenmesi", "envManager": "ms-python.python:venv" }
   ],
+  // Yalnızca derslerin ortamları aranır; arşiv klasörlerindeki .venv'ler bulunmaz
+  "python-envs.workspaceSearchPaths": [
+    "./Derin Öğrenme/.venv",
+    "./Yapay Zeka ile Programlama/.venv",
+    "./Veri Bilimi ve Uygulamalı Makine Öğrenmesi/.venv"
+  ],
+  // Terminal açılınca hiçbir ortam otomatik aktive edilmez (uv run buna ihtiyaç duymaz)
+  "python-envs.terminal.autoActivationType": "off",
   "python-envs.alwaysUseUv": true,
   // results/, veri dosyaları gibi göreli yollar dosyanın klasörüne göre çözülsün
   "python.terminal.executeInFileDir": true
