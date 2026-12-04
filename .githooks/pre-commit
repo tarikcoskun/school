@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Kural: her dersin tek bir uv ortamı vardır.
+# pyproject.toml / uv.lock / .python-version yalnızca ders klasörünün kökünde olabilir
+# (örn. "Derin Öğrenme/pyproject.toml"). Hafta klasörlerinde uv init yapma;
+# hafta klasöründen `uv add` / `uv run` zaten ders ortamını kullanır.
+bad=()
+while IFS= read -r -d '' f; do
+  case "${f##*/}" in
+    pyproject.toml|uv.lock|.python-version)
+      slashes="${f//[^\/]/}"
+      [ "${#slashes}" -eq 1 ] || bad+=("$f") ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACR -z)
+if [ "${#bad[@]}" -gt 0 ]; then
+  echo "Commit reddedildi: uv proje dosyaları yalnızca ders klasörünün kökünde olabilir." >&2
+  printf '  - %s\n' "${bad[@]}" >&2
+  echo "Bu dosyaları silip ders kökündeki ortamı kullan (uv add <paket> hafta klasöründen de çalışır)." >&2
+  exit 1
+fi

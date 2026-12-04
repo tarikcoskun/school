@@ -1,0 +1,12 @@
+{
+  // Her ders klasörü kendi uv ortamını (.venv) kullanır.
+  // Run Python File, dosyanın bulunduğu dersin ortamıyla çalışır.
+  "python-envs.pythonProjects": [
+    { "path": "Derin Öğrenme", "envManager": "ms-python.python:venv" },
+    { "path": "Yapay Zeka ile Programlama", "envManager": "ms-python.python:venv" },
+    { "path": "Veri Bilimi ve Uygulamalı Makine Öğrenmesi", "envManager": "ms-python.python:venv" }
+  ],
+  "python-envs.alwaysUseUv": true,
+  // results/, veri dosyaları gibi göreli yollar dosyanın klasörüne göre çözülsün
+  "python.terminal.executeInFileDir": true
+}
