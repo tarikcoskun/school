@@ -1,0 +1,32 @@
+# Çalışma Saatleri
+Tam zamanlı personelin çalışma saatleri hafta içi 08:30-17:30 arasındadır.
+Yarı zamanlı personelin çalışma saatleri hafta içi 09:00-13:00 arasındadır.
+Öğle arası 12:30-13:30 arasında bir saattir.
+Fazla mesai yapılabilmesi için birim yöneticisinin önceden yazılı onayı gereklidir.
+
+# Puantaj
+Aylık puantaj kayıtları her ayın son iş günü mesai bitimine kadar İK portalına dijital olarak yüklenmelidir.
+Puantaj kayıtlarındaki hatalar en geç bir sonraki ayın ilk 3 iş günü içinde düzeltilmelidir.
+
+# İzinler
+Personelin yıllık izin süresi 20 iş günüdür.
+Yıllık izin talepleri en az 5 iş günü önceden İK portalı üzerinden bildirilmelidir.
+Kullanılmayan yıllık izinlerin en fazla 5 günü bir sonraki yıla devredilebilir.
+Sağlık raporları en geç 3 iş günü içinde İnsan Kaynakları birimine teslim edilmelidir.
+Babalık izni 10 iş günüdür.
+
+# Uzaktan Çalışma
+Uzaktan çalışma için birim yöneticisinin onayı gereklidir.
+Personel haftada en fazla 2 gün uzaktan çalışabilir.
+Uzaktan çalışırken şirket ağına yalnızca VPN üzerinden bağlanılmalıdır.
+
+# Bilgi Güvenliği
+Kullanıcı şifrelerinin başka personellerle paylaşılması yasaktır.
+Şifreler en az 12 karakter uzunluğunda olmalı ve 90 günde bir değiştirilmelidir.
+Şirket cihazlarına yetkisiz yazılım kurulamaz.
+Bilgi güvenliği ihlalleri en geç 24 saat içinde Bilgi İşlem birimine bildirilmelidir.
+Masadan ayrılan personel bilgisayar ekranını kilitlemelidir.
+
+# Eğitim ve Masraflar
+Yeni işe başlayan personel ilk hafta içinde bilgi güvenliği eğitimini tamamlamalıdır.
+İş seyahati masrafları seyahat dönüşünden itibaren 10 gün içinde faturalarıyla birlikte muhasebe birimine bildirilmelidir.

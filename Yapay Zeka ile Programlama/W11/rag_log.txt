@@ -1,0 +1,65 @@
+[2026-12-07 13:51:24]
+Soru     : Yarı zamanlı personelin mesai saatleri nedir?
+Kaynaklar: Parça 2 (0.614), Parça 1 (0.412)
+Cevap    : Yarı zamanlı personelin çalışma saatleri hafta içi 09:00-13:00 arasındadır. (Kaynak: Parça 2)
+----------------------------------------------------------------------
+[2026-12-07 13:51:25]
+Soru     : Yıllık izin talebi ne zaman yapılmalıdır?
+Kaynaklar: Parça 8 (0.598), Parça 7 (0.504), Parça 9 (0.405)
+Cevap    : Yıllık izin talepleri en az 5 iş günü önceden İK portalı üzerinden bildirilmelidir. (Kaynak: Parça 8)
+----------------------------------------------------------------------
+[2026-12-07 13:51:26]
+Soru     : Sağlık raporu kaç gün içinde teslim edilmelidir?
+Kaynaklar: Parça 10 (0.605)
+Cevap    : Sağlık raporları en geç 3 iş günü içinde İnsan Kaynakları birimine teslim edilmelidir. (Kaynak: Parça 10)
+----------------------------------------------------------------------
+[2026-12-07 13:51:26]
+Soru     : Uzaktan çalışma için kimden onay alınmalıdır?
+Kaynaklar: Parça 12 (0.798), Parça 13 (0.594), Parça 14 (0.482)
+Cevap    : Uzaktan çalışma için birim yöneticisinin onayı gereklidir. (Kaynak: Parça 12)
+----------------------------------------------------------------------
+[2026-12-07 13:51:27]
+Soru     : Yarı zamanlı personellerin puantaj kayıtları ne zaman sisteme girilmelidir?
+Kaynaklar: Parça 2 (0.410), Parça 6 (0.384), Parça 5 (0.341)
+Cevap    : Aylık puantaj kayıtları her ayın son iş günü mesai bitimine kadar İK portalına dijital olarak yüklenmelidir. (Kaynak: Parça 5)
+----------------------------------------------------------------------
+[2026-12-07 13:51:27]
+Soru     : Şifreler kaç karakter olmalı ve ne sıklıkla değiştirilmeli?
+Kaynaklar: Parça 16 (0.717)
+Cevap    : Şifreler en az 12 karakter uzunluğunda olmalı ve 90 günde bir değiştirilmelidir. (Kaynak: Parça 16)
+----------------------------------------------------------------------
+[2026-12-07 13:51:28]
+Soru     : Çalışanlara yemek kartı veriliyor mu?
+Kaynaklar: Parça 13 (0.474), Parça 12 (0.457), Parça 1 (0.438)
+Cevap    : Bu bilgi kurum belgesinde bulunmamaktadır.
+----------------------------------------------------------------------
+[2026-12-07 13:51:28]
+Soru     : Şirketin kaç çalışanı vardır?
+Kaynaklar: Parça 14 (0.452), Parça 17 (0.316), Parça 13 (0.265)
+Cevap    : Bu bilgi kurum belgesinde bulunmamaktadır.
+----------------------------------------------------------------------
+[2026-12-07 13:51:29]
+Soru     : Maaşlar hangi gün ödenmektedir?
+Kaynaklar: Parça 13 (0.353), Parça 21 (0.223)
+Cevap    : Bu bilgi kurum belgesinde bulunmamaktadır.
+----------------------------------------------------------------------
+[2026-12-07 13:51:30]
+Soru     : Şirket yemek ücreti ne kadardır?
+Kaynaklar: Parça 17 (0.381), Parça 14 (0.286)
+Cevap    : Bu bilgi kurum belgesinde bulunmamaktadır.
+----------------------------------------------------------------------
+[2026-12-07 13:51:34]
+Soru     : Fazla mesai için ne gerekir?
+Kaynaklar: Parça 4 (0.432), Parça 13 (0.214), Parça 9 (0.202)
+Cevap    : Fazla mesai yapılabilmesi için birim yöneticisinin önceden yazılı onayı gereklidir. (Kaynak: Parça 4)
+----------------------------------------------------------------------
+[2026-12-07 13:51:42]
+Soru     : Babalık izni kaç gündür?
+Kaynaklar: Parça 11 (0.650)
+Cevap    : Babalık izni 10 iş günüdür. (Kaynak: Parça 11)
+----------------------------------------------------------------------
+[2026-12-07 13:54:26]
+Soru     : bu kurumun amacı nedir
+Kaynaklar: Parça 17 (0.432)
+Cevap    : Bu bilgi kurum belgesinde bulunmamaktadır.
+----------------------------------------------------------------------
