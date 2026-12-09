@@ -1,0 +1,312 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AracKiralama.App"
+             RequestedThemeVariant="Light">
+
+  <!-- Renkler:  metin #101828 / ikincil #667085 / kenarlık #EAECF0 / zemin #F5F6F8 / ana renk #2563EB -->
+  <Application.Resources>
+    <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+    <!-- ===================== Üst başlık çubuğu ===================== -->
+    <Style Selector="Border.ustBar">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#EAECF0" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="24,12" />
+    </Style>
+    <Style Selector="Border.logo">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Background" Value="#2563EB" />
+    </Style>
+    <Style Selector="Border.logo > TextBlock">
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.uygulamaAdi">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+    <Style Selector="Border.sunucu">
+      <Setter Property="Background" Value="#F9FAFB" />
+      <Setter Property="BorderBrush" Value="#EAECF0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="16" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- ===================== Sekmeler (WinForms'taki TabControl) ===================== -->
+    <Style Selector="TabControl">
+      <Setter Property="Padding" Value="0,14,0,0" />
+    </Style>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinHeight" Value="42" />
+      <Setter Property="Padding" Value="2,0" />
+      <Setter Property="Margin" Value="0,0,28,0" />
+      <Setter Property="Foreground" Value="#667085" />
+    </Style>
+    <Style Selector="TabItem:selected">
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+    <Style Selector="TabItem:pointerover /template/ Border#PART_LayoutRoot">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="TabItem:selected /template/ Border#PART_SelectedPipe">
+      <Setter Property="Background" Value="#2563EB" />
+    </Style>
+
+    <!-- ===================== Kartlar (WinForms'taki GroupBox yerine) ===================== -->
+    <Style Selector="Border.kart">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#EAECF0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="18,16" />
+    </Style>
+    <Style Selector="TextBlock.kartBaslik">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#101828" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.kartAlt">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="Foreground" Value="#667085" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- Kiralama sekmesindeki adım numarası (1 araç seç, 2 kirala) -->
+    <Style Selector="Border.adim">
+      <Setter Property="Width" Value="24" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Background" Value="#EFF4FF" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.adim > TextBlock">
+      <Setter Property="Foreground" Value="#2563EB" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Giriş kutularının üstündeki etiketler (WinForms'taki Label) -->
+    <Style Selector="TextBlock.alanEtiket">
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="#344054" />
+    </Style>
+
+    <!-- ===================== Butonlar ===================== -->
+    <Style Selector="Button">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="16,0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="13.5" />
+    </Style>
+    <!-- Tarih seçici, sayı kutusu ve arama kutusunun içindeki küçük butonlar bu ayarları almasın -->
+    <Style Selector="CalendarDatePicker Button, NumericUpDown Button, ButtonSpinner RepeatButton, TextBox Button">
+      <Setter Property="Height" Value="NaN" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Ana işlem: mavi -->
+    <Style Selector="Button.birincil">
+      <Setter Property="Background" Value="#2563EB" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.birincil:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#1D4ED8" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.birincil:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#1E40AF" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+
+    <!-- İkincil işlem: beyaz, ince kenarlıklı -->
+    <Style Selector="Button.ikincil">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#344054" />
+      <Setter Property="BorderBrush" Value="#D0D5DD" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.ikincil:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F9FAFB" />
+      <Setter Property="BorderBrush" Value="#D0D5DD" />
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+    <Style Selector="Button.ikincil:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F2F4F7" />
+      <Setter Property="BorderBrush" Value="#D0D5DD" />
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+
+    <!-- Silme: kırmızı -->
+    <Style Selector="Button.tehlike">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="Foreground" Value="#B42318" />
+      <Setter Property="BorderBrush" Value="#FDA29B" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.tehlike:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#FEF3F2" />
+      <Setter Property="BorderBrush" Value="#F97066" />
+      <Setter Property="Foreground" Value="#912018" />
+    </Style>
+    <Style Selector="Button.tehlike:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#FEE4E2" />
+      <Setter Property="BorderBrush" Value="#F97066" />
+      <Setter Property="Foreground" Value="#912018" />
+    </Style>
+
+    <!-- ===================== Tablolar (WinForms'taki DataGridView) ===================== -->
+    <Style Selector="Border.tablo">
+      <Setter Property="BorderBrush" Value="#EAECF0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="DataGrid">
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="White" />
+      <Setter Property="GridLinesVisibility" Value="Horizontal" />
+      <Setter Property="HorizontalGridLinesBrush" Value="#EAECF0" />
+      <Setter Property="HeadersVisibility" Value="Column" />
+      <Setter Property="RowHeight" Value="38" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="IsReadOnly" Value="True" />
+      <Setter Property="SelectionMode" Value="Single" />
+      <Setter Property="CanUserReorderColumns" Value="False" />
+      <Setter Property="CanUserResizeColumns" Value="True" />
+    </Style>
+    <Style Selector="DataGridColumnHeader">
+      <Setter Property="Background" Value="#F9FAFB" />
+      <Setter Property="Foreground" Value="#667085" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="MinHeight" Value="36" />
+    </Style>
+    <!-- Seçili satır: açık mavi zemin, koyu yazı (rozetler okunur kalsın) -->
+    <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="#DCE7FE" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="#F2F6FF" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="DataGridRow:selected:pointerover /template/ Rectangle#BackgroundRectangle">
+      <Setter Property="Fill" Value="#D1DFFD" />
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="DataGridRow:selected DataGridCell">
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+    <Style Selector="DataGridCell">
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+
+    <!-- Durum rozetleri: Müsait yeşil, Kirada turuncu, Teslim Edildi gri -->
+    <Style Selector="Border.rozet">
+      <Setter Property="Background" Value="#ECFDF3" />
+      <Setter Property="CornerRadius" Value="11" />
+      <Setter Property="Padding" Value="9,2" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.rozet > TextBlock">
+      <Setter Property="Foreground" Value="#027A48" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.rozet.kirada">
+      <Setter Property="Background" Value="#FFF4ED" />
+    </Style>
+    <Style Selector="Border.rozet.kirada > TextBlock">
+      <Setter Property="Foreground" Value="#C4320A" />
+    </Style>
+    <Style Selector="Border.rozet.teslim">
+      <Setter Property="Background" Value="#F2F4F7" />
+    </Style>
+    <Style Selector="Border.rozet.teslim > TextBlock">
+      <Setter Property="Foreground" Value="#475467" />
+    </Style>
+
+    <!-- ===================== Kiralama formu ===================== -->
+    <!-- Seçilen aracın özeti -->
+    <Style Selector="Border.ozet">
+      <Setter Property="Background" Value="#F9FAFB" />
+      <Setter Property="BorderBrush" Value="#EAECF0" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,10" />
+    </Style>
+    <!-- Salt okunur Araç ID kutusu düz yazı gibi görünür -->
+    <Style Selector="TextBox.salt">
+      <Setter Property="IsReadOnly" Value="True" />
+      <Setter Property="Focusable" Value="False" />
+      <Setter Property="IsHitTestVisible" Value="False" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#101828" />
+    </Style>
+    <Style Selector="TextBlock.minik">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#667085" />
+    </Style>
+
+    <!-- Hesaplanan toplam ücret -->
+    <Style Selector="Border.toplamKutu">
+      <Setter Property="Background" Value="#EFF4FF" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16,10" />
+    </Style>
+    <Style Selector="TextBlock.toplam">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="Bold" />
+      <Setter Property="Foreground" Value="#1D4ED8" />
+    </Style>
+
+    <!-- Bugünkü gelir kutusu -->
+    <Style Selector="Border.istatistik">
+      <Setter Property="Background" Value="#ECFDF3" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="12,6" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- ===================== Alt durum çubuğu ===================== -->
+    <Style Selector="Border.durumCubugu">
+      <Setter Property="Background" Value="White" />
+      <Setter Property="BorderBrush" Value="#EAECF0" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+      <Setter Property="Padding" Value="24,6" />
+    </Style>
+    <Style Selector="Border.durumCubugu TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#475467" />
+    </Style>
+  </Application.Styles>
+</Application>

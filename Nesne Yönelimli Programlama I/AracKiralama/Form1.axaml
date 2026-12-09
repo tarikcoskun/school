@@ -1,0 +1,317 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:AracKiralama"
+        x:Class="AracKiralama.Form1"
+        Title="Araç Kiralama Yönetim Sistemi"
+        Width="1360" Height="900" MinWidth="1180" MinHeight="780"
+        Background="#F5F6F8"
+        WindowStartupLocation="CenterScreen"
+        Opened="Form1_Opened">
+
+  <DockPanel>
+
+    <!-- ===================== Üst başlık: uygulama adı ve bağlı olunan sunucu ===================== -->
+    <Border DockPanel.Dock="Top" Classes="ustBar">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Classes="logo">
+            <TextBlock Text="AK" />
+          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Classes="uygulamaAdi" Text="Araç Kiralama" />
+            <TextBlock Classes="kartAlt" Text="Yönetim Sistemi" FontSize="12" />
+          </StackPanel>
+        </StackPanel>
+        <Border Grid.Column="2" Classes="sunucu">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse x:Name="elpBaglanti" Width="8" Height="8" Fill="#98A2B3" VerticalAlignment="Center" />
+            <TextBlock x:Name="lblSunucu" FontSize="12" Foreground="#475467" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <!-- Alt durum çubuğu: son işlemin sonucu -->
+    <Border DockPanel.Dock="Bottom" Classes="durumCubugu">
+      <TextBlock x:Name="lblDurum" />
+    </Border>
+
+    <!-- ===================== İki sekme (WinForms'taki TabControl) ===================== -->
+    <TabControl x:Name="tabSayfalar" Margin="24,6,24,18">
+
+      <!-- ========================= 1. SEKME: ARAÇLAR ========================= -->
+      <TabItem x:Name="tabAraclar" Header="Araçlar">
+        <Grid ColumnDefinitions="350,18,*">
+
+          <!-- Yeni araç: formdaki değerlerle Otomobil nesnesi oluşturulup veritabanına eklenir -->
+          <Border Classes="kart" VerticalAlignment="Top">
+            <StackPanel Spacing="14">
+              <StackPanel Spacing="3" Margin="0,0,0,4">
+                <TextBlock Classes="kartBaslik" Text="Yeni araç" />
+                <TextBlock Classes="kartAlt" Text="Bilgileri girip Araç Ekle'ye basın." />
+              </StackPanel>
+
+              <StackPanel Spacing="6">
+                <TextBlock Classes="alanEtiket" Text="Marka" />
+                <TextBox x:Name="txtMarka" MaxLength="50" PlaceholderText="ör. Toyota" />
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="alanEtiket" Text="Model" />
+                <TextBox x:Name="txtModel" MaxLength="50" PlaceholderText="ör. Corolla" />
+              </StackPanel>
+
+              <Grid ColumnDefinitions="*,12,*">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="alanEtiket" Text="Renk" />
+                  <TextBox x:Name="txtRenk" MaxLength="30" PlaceholderText="ör. Beyaz" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="6">
+                  <TextBlock Classes="alanEtiket" Text="Üretim yılı" />
+                  <TextBox x:Name="txtUretimYili" MaxLength="4" PlaceholderText="ör. 2024" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="*,12,*">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="alanEtiket" Text="Günlük ücret (TL)" />
+                  <TextBox x:Name="txtGunlukUcret" MaxLength="12" PlaceholderText="ör. 1250" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="6">
+                  <TextBlock Classes="alanEtiket" Text="Kapı sayısı" />
+                  <NumericUpDown x:Name="nudKapiSayisi" FormatString="0" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="*,12,*">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="alanEtiket" Text="Yakıt türü" />
+                  <ComboBox x:Name="cmbYakitTuru" HorizontalAlignment="Stretch" PlaceholderText="Seçiniz" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="6">
+                  <TextBlock Classes="alanEtiket" Text="Vites türü" />
+                  <ComboBox x:Name="cmbVitesTuru" HorizontalAlignment="Stretch" PlaceholderText="Seçiniz" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="*,10,Auto" Margin="0,6,0,0">
+                <Button x:Name="btnAracEkle" Classes="birincil" HorizontalAlignment="Stretch"
+                        Content="Araç Ekle" Click="BtnAracEkle_Click" />
+                <Button x:Name="btnTemizle" Grid.Column="2" Classes="ikincil" Content="Temizle"
+                        Click="BtnTemizle_Click" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <!-- Araç listesi: arama, "sadece müsait" filtresi, silme -->
+          <Border Grid.Column="2" Classes="kart">
+            <DockPanel>
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,14">
+                <StackPanel Spacing="3">
+                  <TextBlock Classes="kartBaslik" Text="Araç listesi" />
+                  <TextBlock x:Name="lblAracSayisi" Classes="kartAlt" />
+                </StackPanel>
+                <Button x:Name="btnSil" Grid.Column="2" Classes="tehlike" Content="Seçili Aracı Sil"
+                        VerticalAlignment="Center" Click="BtnSil_Click" />
+              </Grid>
+
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="*,8,Auto,20,Auto" Margin="0,0,0,12">
+                <TextBox x:Name="txtArama" Classes="clearButton" PlaceholderText="Marka veya model ara"
+                         KeyDown="TxtArama_KeyDown" TextChanged="TxtArama_TextChanged" />
+                <Button x:Name="btnAra" Grid.Column="2" Classes="ikincil" Content="Ara" Click="BtnAra_Click" />
+                <CheckBox x:Name="chkSadeceMusait" Grid.Column="4" Content="Sadece müsait araçlar"
+                          IsCheckedChanged="ChkSadeceMusait_IsCheckedChanged" />
+              </Grid>
+
+              <!-- WinForms'taki DataGridView: satırlar Otomobil nesneleridir -->
+              <Border Classes="tablo">
+                <DataGrid x:Name="dgvAraclar" x:DataType="local:Otomobil">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding AracId, Mode=OneWay}" Width="58" />
+                    <DataGridTextColumn Header="Marka" Binding="{Binding Marka, Mode=OneWay}" Width="1.3*" />
+                    <DataGridTextColumn Header="Model" Binding="{Binding Model, Mode=OneWay}" Width="*" />
+                    <DataGridTextColumn Header="Renk" Binding="{Binding Renk, Mode=OneWay}" Width="90" />
+                    <DataGridTextColumn Header="Yıl" Binding="{Binding UretimYili, Mode=OneWay}" Width="66" />
+                    <DataGridTextColumn Header="Kapı" Binding="{Binding KapiSayisi, Mode=OneWay}" Width="76" />
+                    <DataGridTextColumn Header="Yakıt" Binding="{Binding YakitTuru, Mode=OneWay}" Width="86" />
+                    <DataGridTextColumn Header="Vites" Binding="{Binding VitesTuru, Mode=OneWay}" Width="90" />
+                    <DataGridTextColumn Header="Günlük ücret" Binding="{Binding GunlukUcret, Mode=OneWay, StringFormat='{}{0:N2} TL'}" Width="122" />
+                    <DataGridTemplateColumn Header="Durum" Width="104">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:Otomobil">
+                          <Border Classes="rozet" Classes.kirada="{Binding KiradaMi}" Margin="12,0">
+                            <TextBlock Text="{Binding Durum}" />
+                          </Border>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </Border>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <!-- ========================= 2. SEKME: KİRALAMA ========================= -->
+      <TabItem x:Name="tabKiralama" Header="Kiralama">
+        <Grid RowDefinitions="472,18,*">
+          <Grid ColumnDefinitions="*,18,470">
+
+            <!-- 1. adım: araç seçimi. Satıra tıklanınca AracId alınır, bilgiler sağda gösterilir. -->
+            <Border Classes="kart">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,14">
+                  <Border Classes="adim">
+                    <TextBlock Text="1" />
+                  </Border>
+                  <TextBlock Classes="kartBaslik" Text="Araç seçin" />
+                  <TextBlock Classes="kartAlt" Text="Müsait araç kiralanır, kiradaki araç teslim alınır." />
+                </StackPanel>
+
+                <Border Classes="tablo">
+                  <DataGrid x:Name="dgvAracSecimi" x:DataType="local:Otomobil"
+                            SelectionChanged="DgvAracSecimi_SelectionChanged">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="ID" Binding="{Binding AracId, Mode=OneWay}" Width="58" />
+                      <DataGridTextColumn Header="Araç" Binding="{Binding AracAdi, Mode=OneWay}" Width="*" />
+                      <DataGridTextColumn Header="Yıl" Binding="{Binding UretimYili, Mode=OneWay}" Width="66" />
+                      <DataGridTextColumn Header="Yakıt" Binding="{Binding YakitTuru, Mode=OneWay}" Width="90" />
+                      <DataGridTextColumn Header="Günlük ücret" Binding="{Binding GunlukUcret, Mode=OneWay, StringFormat='{}{0:N2} TL'}" Width="122" />
+                      <DataGridTemplateColumn Header="Durum" Width="104">
+                        <DataGridTemplateColumn.CellTemplate>
+                          <DataTemplate x:DataType="local:Otomobil">
+                            <Border Classes="rozet" Classes.kirada="{Binding KiradaMi}" Margin="12,0">
+                              <TextBlock Text="{Binding Durum}" />
+                            </Border>
+                          </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                      </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </Border>
+              </DockPanel>
+            </Border>
+
+            <!-- 2. adım: kiralama bilgileri, ücret hesabı (Otomobil.KiralamaUcretiHesapla), kiralama ve teslim -->
+            <Border Grid.Column="2" Classes="kart">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,14">
+                  <Border Classes="adim">
+                    <TextBlock Text="2" />
+                  </Border>
+                  <TextBlock Classes="kartBaslik" Text="Kiralama bilgileri" />
+                </StackPanel>
+
+                <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,10,*" Margin="0,14,0,0">
+                  <Button x:Name="btnKirala" Classes="birincil" HorizontalAlignment="Stretch" Content="Kirala"
+                          Click="BtnKirala_Click" />
+                  <Button x:Name="btnTeslimAl" Grid.Column="2" Classes="ikincil" HorizontalAlignment="Stretch"
+                          Content="Teslim Al" Click="BtnTeslimAl_Click" />
+                </Grid>
+
+                <StackPanel Spacing="12">
+                  <!-- Seçilen araç -->
+                  <Border Classes="ozet">
+                    <Grid ColumnDefinitions="Auto,18,*">
+                      <StackPanel VerticalAlignment="Center" Spacing="2" MinWidth="64">
+                        <TextBlock Classes="minik" Text="ARAÇ ID" />
+                        <TextBox x:Name="txtSecilenAracId" Classes="salt" />
+                        <Border x:Name="brdSecilenDurum" Classes="rozet" Margin="0,2,0,0">
+                          <TextBlock x:Name="lblSecilenDurum" />
+                        </Border>
+                      </StackPanel>
+                      <TextBlock x:Name="lblSecilenArac" Grid.Column="2" FontSize="13" Foreground="#344054"
+                                 TextWrapping="Wrap" VerticalAlignment="Center" LineHeight="20" />
+                    </Grid>
+                  </Border>
+
+                  <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Spacing="6">
+                      <TextBlock Classes="alanEtiket" Text="Müşteri ad soyad" />
+                      <TextBox x:Name="txtMusteri" MaxLength="100" PlaceholderText="ör. Ali Yılmaz" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="6">
+                      <TextBlock Classes="alanEtiket" Text="Telefon" />
+                      <TextBox x:Name="txtTelefon" MaxLength="20" PlaceholderText="05xx xxx xx xx" />
+                    </StackPanel>
+                  </Grid>
+
+                  <Grid ColumnDefinitions="*,12,*">
+                    <StackPanel Spacing="6">
+                      <TextBlock Classes="alanEtiket" Text="Başlangıç tarihi" />
+                      <CalendarDatePicker x:Name="dtpBaslangic" HorizontalAlignment="Stretch"
+                                          SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="6">
+                      <TextBlock Classes="alanEtiket" Text="Gün sayısı" />
+                      <NumericUpDown x:Name="nudGunSayisi" FormatString="0"
+                                     ValueChanged="NudGunSayisi_ValueChanged" />
+                    </StackPanel>
+                  </Grid>
+
+                  <!-- Toplam ücret -->
+                  <Border Classes="toplamKutu">
+                    <Grid ColumnDefinitions="*,12,Auto">
+                      <StackPanel Spacing="1">
+                        <TextBlock Classes="minik" Foreground="#3E5BB8" Text="TOPLAM ÜCRET" />
+                        <TextBlock x:Name="lblToplamUcret" Classes="toplam" />
+                        <TextBlock x:Name="lblUcretDetay" FontSize="12" Foreground="#475467" TextWrapping="Wrap" />
+                      </StackPanel>
+                      <Button x:Name="btnHesapla" Grid.Column="2" Classes="ikincil" Content="Ücreti Hesapla"
+                              VerticalAlignment="Center" Click="BtnHesapla_Click" />
+                    </Grid>
+                  </Border>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+          </Grid>
+
+          <!-- Kiralama geçmişi (JOIN sorgusu) ve bugünkü gelir -->
+          <Border Grid.Row="2" Classes="kart">
+            <DockPanel>
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,12">
+                <StackPanel Spacing="3">
+                  <TextBlock Classes="kartBaslik" Text="Kiralama geçmişi" />
+                  <TextBlock x:Name="lblKiralamaSayisi" Classes="kartAlt" />
+                </StackPanel>
+                <Border Grid.Column="2" Classes="istatistik">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Bugünkü kiralama geliri" FontSize="12.5" Foreground="#027A48"
+                               VerticalAlignment="Center" />
+                    <TextBlock x:Name="lblGunlukGelir" FontSize="15" FontWeight="Bold" Foreground="#05603A"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <Border Classes="tablo">
+                <DataGrid x:Name="dgvKiralamalar" x:DataType="local:Kiralama">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="No" Binding="{Binding KiralamaId, Mode=OneWay}" Width="66" />
+                    <DataGridTextColumn Header="Araç" Binding="{Binding AracAdi, Mode=OneWay}" Width="*" />
+                    <DataGridTextColumn Header="Müşteri" Binding="{Binding MusteriAdSoyad, Mode=OneWay}" Width="*" />
+                    <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon, Mode=OneWay}" Width="140" />
+                    <DataGridTextColumn Header="Başlangıç" Binding="{Binding BaslangicTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="104" />
+                    <DataGridTextColumn Header="Gün" Binding="{Binding GunSayisi, Mode=OneWay}" Width="72" />
+                    <DataGridTextColumn Header="Dönüş" Binding="{Binding DonusTarihi, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy}'}" Width="104" />
+                    <DataGridTextColumn Header="Toplam ücret" Binding="{Binding ToplamUcret, Mode=OneWay, StringFormat='{}{0:N2} TL'}" Width="124" />
+                    <DataGridTemplateColumn Header="Teslim durumu" Width="134">
+                      <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:Kiralama">
+                          <Border Classes="rozet" Classes.kirada="{Binding KiradaMi}" Classes.teslim="{Binding !KiradaMi}"
+                                  Margin="12,0">
+                            <TextBlock Text="{Binding TeslimDurumu}" />
+                          </Border>
+                        </DataTemplate>
+                      </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </Border>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>
