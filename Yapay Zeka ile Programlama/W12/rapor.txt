@@ -1,0 +1,255 @@
+================================================================
+TEST RAPORU - 14.12.2026 14:08:42
+================================================================
+Hedef dosya        : hedef.py
+Test dosyası       : test_uretilen.py
+Testlerin çalışması: 14.12.2026 14:08:42
+Sözdizimi kontrolü : Geçti
+Model              : gemini-3.5-flash-lite
+
+SONUÇ
+----------------------------------------------------------------
+Genel durum        : BAŞARILI (returncode=0)
+Toplam test        : 15
+Başarılı           : 15
+Başarısız (FAIL)   : 0
+Hata veren (ERROR) : 0
+Atlanan            : 0
+Özet               : 15 testin tamamı geçti.
+
+TEST ÇIKTISI (stdout + stderr)
+----------------------------------------------------------------
+test_buyuk_degerler (test_uretilen.TestSiparisTutariHesapla.test_buyuk_degerler)
+Yüksek fiyat ve adet ile büyük tutar hesaplama testi. ... ok
+test_gecersiz_indirim_fazla (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_fazla)
+İndirim oranının 100'den büyük olmasının ValueError fırlatması testi. ... ok
+test_gecersiz_indirim_negatif (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_negatif)
+İndirim oranının 0'dan küçük olmasının ValueError fırlatması testi. ... ok
+test_hatali_adet_negatif (test_uretilen.TestSiparisTutariHesapla.test_hatali_adet_negatif)
+Negatif adet değerinin ValueError fırlatması testi. ... ok
+test_hatali_adet_sifir (test_uretilen.TestSiparisTutariHesapla.test_hatali_adet_sifir)
+Adetin 0 olmasının ValueError fırlatması testi. ... ok
+test_hatali_fiyat_negatif (test_uretilen.TestSiparisTutariHesapla.test_hatali_fiyat_negatif)
+Negatif fiyat değerinin ValueError fırlatması testi. ... ok
+test_hatali_fiyat_sifir (test_uretilen.TestSiparisTutariHesapla.test_hatali_fiyat_sifir)
+Fiyatın sıfır olmasının ValueError fırlatması testi. ... ok
+test_normal_durum_indirimli_ve_kargo_ucretli (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_indirimli_ve_kargo_ucretli)
+İndirimli tutarın eşik değerin altında kaldığı ve kargo eklendiği durum. ... ok
+test_normal_durum_kargo_ucretli (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_ucretli)
+Pozitif fiyat, adet ve varsayılan indirim ile kargo ücretli senaryo testi. ... ok
+test_ondalikli_fiyat_degeri (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_fiyat_degeri)
+Fiyatın ondalıklı (float) sayı olduğu normal durum testi. ... ok
+test_sifir_indirim_orani (test_uretilen.TestSiparisTutariHesapla.test_sifir_indirim_orani)
+İndirim oranının %0 olduğu alt sınır durumu. ... ok
+test_sinir_deger_esigin_hemen_alti (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_esigin_hemen_alti)
+İndirimli tutarın 1000 TL'nin hemen altında olup kargo ücreti eklenen durum. ... ok
+test_sinir_deger_esigin_hemen_ustu (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_esigin_hemen_ustu)
+İndirimli tutarın 1000 TL'nin hemen üstünde olup kargonun ücretsiz olduğu durum. ... ok
+test_sinir_deger_ucretsiz_kargo_esigi (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_ucretsiz_kargo_esigi)
+İndirimli tutarın tam olarak 1000 TL olduğu ücretsiz kargo sınır değeri. ... ok
+test_tam_indirim_orani (test_uretilen.TestSiparisTutariHesapla.test_tam_indirim_orani)
+İndirim oranının %100 olduğu üst sınır durumu (sadece kargo ödenir). ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.000s
+
+OK
+
+YAPAY ZEKÂ HATA ANALİZİ
+----------------------------------------------------------------
+Tüm testler geçtiği için hata analizine gerek duyulmadı.
+
+================================================================
+TEST RAPORU - 14.12.2026 14:08:53
+================================================================
+Hedef dosya        : hedef_hatali.py
+Test dosyası       : test_uretilen.py
+Testlerin çalışması: 14.12.2026 14:08:51
+Sözdizimi kontrolü : Geçti
+Model              : gemini-3.5-flash-lite
+
+SONUÇ
+----------------------------------------------------------------
+Genel durum        : BAŞARISIZ (returncode=1)
+Toplam test        : 15
+Başarılı           : 12
+Başarısız (FAIL)   : 3
+Hata veren (ERROR) : 0
+Atlanan            : 0
+Özet               : 15 testin 12'si geçti, 3'ü başarısız.
+Sorunlu testler    :
+  - FAIL : test_gecersiz_oran_fazla_indirim
+  - FAIL : test_sinir_deger_sifir_indirim
+  - FAIL : test_sinir_deger_tam_kargo_esigi
+
+TEST ÇIKTISI (stdout + stderr)
+----------------------------------------------------------------
+test_buyuk_degerler (test_uretilen.TestSiparisTutariHesapla.test_buyuk_degerler)
+Büyük değerler: Yüksek fiyat ve adet ile hesaplama ve kargo muafiyeti. ... ok
+test_gecersiz_oran_fazla_indirim (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_oran_fazla_indirim)
+Geçersiz oran: İndirim 100'den büyük olamaz. ... FAIL
+test_gecersiz_oran_negatif_indirim (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_oran_negatif_indirim)
+Geçersiz oran: İndirim 0'dan küçük olamaz. ... ok
+test_hatali_girdi_negatif_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_adet)
+Hatalı girdi: Adet negatif olamaz. ... ok
+test_hatali_girdi_negatif_fiyat (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_negatif_fiyat)
+Hatalı girdi: Fiyat negatif olamaz, ValueError fırlatmalı. ... ok
+test_hatali_girdi_sifir_adet (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_sifir_adet)
+Hatalı girdi: Adet 0 olamaz, en az 1 olmalıdır. ... ok
+test_hatali_girdi_sifir_fiyat (test_uretilen.TestSiparisTutariHesapla.test_hatali_girdi_sifir_fiyat)
+Hatalı girdi: Fiyat 0 olamaz, 0'dan büyük olmalıdır. ... ok
+test_normal_durum_indirimli_ve_kargo_ucretli (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_indirimli_ve_kargo_ucretli)
+Normal durum: İndirimli tutar, ancak kargo eşiğinin altında. ... ok
+test_normal_durum_kargo_ucretli (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_ucretli)
+Normal durum: Pozitif fiyat, geçerli adet, kargo eşiğinin altında kalan tutar. ... ok
+test_ondalikli_degerler (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_degerler)
+Ondalıklı değer: Float fiyat ve ondalıklı sonuç testi. ... ok
+test_sinir_deger_esigin_hemen_alti (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_esigin_hemen_alti)
+Sınır değer: Ücretsiz kargo eşiğinin hemen altı (999.99 TL). ... ok
+test_sinir_deger_esigin_hemen_ustu (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_esigin_hemen_ustu)
+Sınır değer: Ücretsiz kargo eşiğinin hemen üstü (1000.01 TL). ... ok
+test_sinir_deger_sifir_indirim (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_sifir_indirim)
+Sınır değer: %0 indirim uygulanması. ... FAIL
+test_sinir_deger_tam_indirim (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_tam_indirim)
+Sınır değer: %100 indirim uygulanması (ürün ücretsiz, sadece kargo ödenir). ... ok
+test_sinir_deger_tam_kargo_esigi (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_tam_kargo_esigi)
+Sınır değer: İndirimli tutar tam olarak ücretsiz kargo eşiğinde (1000 TL). ... FAIL
+
+======================================================================
+FAIL: test_gecersiz_oran_fazla_indirim (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_oran_fazla_indirim)
+Geçersiz oran: İndirim 100'den büyük olamaz.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tarikcoskun/Documents/School/Programlama/Yapay Zeka ile Programlama/W12/test_uretilen.py", line 76, in test_gecersiz_oran_fazla_indirim
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_sinir_deger_sifir_indirim (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_sifir_indirim)
+Sınır değer: %0 indirim uygulanması.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tarikcoskun/Documents/School/Programlama/Yapay Zeka ile Programlama/W12/test_uretilen.py", line 41, in test_sinir_deger_sifir_indirim
+    self.assertAlmostEqual(sonuc, 1000.00, places=2)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1049.9 != 1000.0 within 2 places (49.90000000000009 difference)
+
+======================================================================
+FAIL: test_sinir_deger_tam_kargo_esigi (test_uretilen.TestSiparisTutariHesapla.test_sinir_deger_tam_kargo_esigi)
+Sınır değer: İndirimli tutar tam olarak ücretsiz kargo eşiğinde (1000 TL).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tarikcoskun/Documents/School/Programlama/Yapay Zeka ile Programlama/W12/test_uretilen.py", line 23, in test_sinir_deger_tam_kargo_esigi
+    self.assertAlmostEqual(sonuc, 1000.00, places=2)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1049.9 != 1000.0 within 2 places (49.90000000000009 difference)
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+FAILED (failures=3)
+
+YAPAY ZEKÂ HATA ANALİZİ
+----------------------------------------------------------------
+1. Testin adı ve neyi kontrol ettiği: test_gecersiz_oran_fazla_indirim - İndirim oranının 100'den büyük olduğu durumlarda (örn. 105) ValueError fırlatılıp fırlatılmadığını kontrol eder.
+KARAR: HATA KAYNAK KODDA
+Kısa gerekçe: Kaynak kodun kurallarında indirim oranının 0 ile 100 arasında olması gerektiği belirtilmiştir, ancak kaynak koddaki doğrulama mantığı (if indirim < 0:) 100'den büyük değerleri kontrol etmemektedir.
+Önerilen düzeltme: hedef_hatali.py dosyasındaki satır: if indirim < 0 or indirim > 100:
+
+1. Testin adı ve neyi kontrol ettiği: test_sinir_deger_sifir_indirim - %0 indirim ile 1000 TL tutarındaki siparişin kargo muafiyetiyle tam 1000 TL edip etmediğini kontrol eder.
+KARAR: HATA KAYNAK KODDA
+Kısa gerekçe: Kaynak kodda kargo muafiyeti koşulu indirimli_tutar > UCRETSIZ_KARGO_ESIGI şeklinde yazılmıştır; kurallara göre 1000 TL ve üzerinin ücretsiz olması gerekirken kod sadece 1000'den büyükleri ücretsiz yapmaktadır.
+Önerilen düzeltme: hedef_hatali.py dosyasındaki satır: if indirimli_tutar >= UCRETSIZ_KARGO_ESIGI:
+
+1. Testin adı ve neyi kontrol ettiği: test_sinir_deger_tam_kargo_esigi - İndirimli tutarın tam olarak ücretsiz kargo eşiğinde (1000 TL) olması durumunu kontrol eder.
+KARAR: HATA KAYNAK KODDA
+Kısa gerekçe: Kod kargo eşiği kontrolünde büyük (> yerine büyük eşittir (>=) kullanmadığı için 1000 TL sınır değerinde hatalı olarak kargo ücreti eklemektedir.
+Önerilen düzeltme: hedef_hatali.py dosyasındaki satır: if indirimli_tutar >= UCRETSIZ_KARGO_ESIGI:
+
+GENEL DEĞERLENDİRME:
+Test edilen kaynak kod, belgelenen iş kurallarına iki noktada uymamaktadır: üst sınır indirim kontrolü eksiktir ve kargo eşiği kontrolünde sınır değeri (> yerine >=) yanlıştır. Testler belgelenen kuralları doğru yansıttığı için başarısızlıkların tamamı kaynak koddaki mantıksal hatalardan kaynaklanmaktadır.
+
+================================================================
+TEST RAPORU - 14.12.2026 14:11:11
+================================================================
+Hedef dosya        : hedef_hatali.py
+Test dosyası       : test_uretilen.py
+Testlerin çalışması: 14.12.2026 14:11:08
+Sözdizimi kontrolü : Geçti
+Model              : gemini-3.5-flash-lite
+
+SONUÇ
+----------------------------------------------------------------
+Genel durum        : BAŞARISIZ (returncode=1)
+Toplam test        : 15
+Başarılı           : 13
+Başarısız (FAIL)   : 2
+Hata veren (ERROR) : 0
+Atlanan            : 0
+Özet               : 15 testin 13'ü geçti, 2'si başarısız.
+Sorunlu testler    :
+  - FAIL : test_gecersiz_indirim_fazla
+  - FAIL : test_kargo_esiginde_tam_1000
+
+TEST ÇIKTISI (stdout + stderr)
+----------------------------------------------------------------
+test_buyuk_degerler (test_uretilen.TestSiparisTutariHesapla.test_buyuk_degerler) ... ok
+test_gecersiz_indirim_fazla (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_fazla) ... FAIL
+test_gecersiz_indirim_negatif (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_negatif) ... ok
+test_hatali_adet_negatif (test_uretilen.TestSiparisTutariHesapla.test_hatali_adet_negatif) ... ok
+test_hatali_adet_sifir (test_uretilen.TestSiparisTutariHesapla.test_hatali_adet_sifir) ... ok
+test_hatali_fiyat_negatif (test_uretilen.TestSiparisTutariHesapla.test_hatali_fiyat_negatif) ... ok
+test_hatali_fiyat_sifir (test_uretilen.TestSiparisTutariHesapla.test_hatali_fiyat_sifir) ... ok
+test_kargo_esiginde_tam_1000 (test_uretilen.TestSiparisTutariHesapla.test_kargo_esiginde_tam_1000) ... FAIL
+test_kargo_esiginin_hemen_alti (test_uretilen.TestSiparisTutariHesapla.test_kargo_esiginin_hemen_alti) ... ok
+test_kargo_esiginin_hemen_ustu (test_uretilen.TestSiparisTutariHesapla.test_kargo_esiginin_hemen_ustu) ... ok
+test_normal_durum_indirimli (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_indirimli) ... ok
+test_normal_durum_kargo_ucretli (test_uretilen.TestSiparisTutariHesapla.test_normal_durum_kargo_ucretli) ... ok
+test_ondalikli_fiyat (test_uretilen.TestSiparisTutariHesapla.test_ondalikli_fiyat) ... ok
+test_sifir_indirim (test_uretilen.TestSiparisTutariHesapla.test_sifir_indirim) ... ok
+test_tam_yuz_indirim (test_uretilen.TestSiparisTutariHesapla.test_tam_yuz_indirim) ... ok
+
+======================================================================
+FAIL: test_gecersiz_indirim_fazla (test_uretilen.TestSiparisTutariHesapla.test_gecersiz_indirim_fazla)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tarikcoskun/Documents/School/Programlama/Yapay Zeka ile Programlama/W12/test_uretilen.py", line 63, in test_gecersiz_indirim_fazla
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_kargo_esiginde_tam_1000 (test_uretilen.TestSiparisTutariHesapla.test_kargo_esiginde_tam_1000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/tarikcoskun/Documents/School/Programlama/Yapay Zeka ile Programlama/W12/test_uretilen.py", line 16, in test_kargo_esiginde_tam_1000
+    self.assertAlmostEqual(sonuc, 1000.00, places=2)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1049.9 != 1000.0 within 2 places (49.90000000000009 difference)
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+FAILED (failures=2)
+
+YAPAY ZEKÂ HATA ANALİZİ
+----------------------------------------------------------------
+1. Testin adı ve neyi kontrol ettiği:
+test_gecersiz_indirim_fazla - İndirim oranının 100'den büyük olduğu durumlarda (örn. 101) ValueError fırlatılıp fırlatılmadığını kontrol eder.
+KARAR: HATA KAYNAK KODDA
+Kısa gerekçe: Kurallarda indirim oranının en fazla 100 olabileceği belirtilmesine rağmen, kaynak kodda üst sınır kontrolü (indirim > 100) eksiktir. Bu nedenle 100'den büyük geçersiz indirim değerleri hata vermeden işleme alınmaktadır.
+Önerilen düzeltme: 
+if indirim < 0 or indirim > 100:
+    raise ValueError("İndirim oranı 0 ile 100 arasında olmalıdır.")
+
+1. Testin adı ve neyi kontrol ettiği:
+test_kargo_esiginde_tam_1000 - Sipariş tutarının tam 1000 TL olduğu sınır durumunda kargo ücretinin alınmadığını (kargonun ücretsiz olduğunu) kontrol eder.
+KARAR: HATA KAYNAK KODDA
+Kısa gerekçe: Kurallar kısmında indirimli tutarın 1000 TL veya üzerinde olması durumunda kargonun ücretsiz olduğu belirtilmiştir (>= 1000). Ancak kaynak kodda karşılaştırma katı bir şekilde > 1000 olarak yapıldığı için tam 1000 TL tutarındaki siparişlere kargo ücreti eklenmiştir.
+Önerilen düzeltme:
+if indirimli_tutar >= UCRETSIZ_KARGO_ESIGI:
+
+GENEL DEĞERLENDİRME:
+Test edilen kaynak kodda, dokümantasyonda belirtilen iş kuralları ile kodun içerisindeki mantıksal kontroller birebir uyuşmamaktadır. İndirim oranı için üst sınır kontrolünün unutulması ve kargo eşiği sınır değerinin yanlış operatörle yazılması testlerin başarısız olmasına yol açmıştır; hatalar testlerde değil, kaynak kodun kendisindedir.
+
