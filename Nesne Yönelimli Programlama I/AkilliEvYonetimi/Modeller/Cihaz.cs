@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 
 namespace AkilliEvYonetimi.Modeller;
@@ -5,9 +6,16 @@ namespace AkilliEvYonetimi.Modeller;
 // Tüm akıllı ev cihazlarının ortak atası.
 // abstract: "Cihaz" tek başına bir şey değildir; nesneler Isik, Termostat veya Kamera olarak üretilir.
 // Her alt sınıf kendi güç hesabını (AnlikGuc) ve ayarını (parlaklık, sıcaklık, kayıt) tanımlar.
-public abstract class Cihaz
+//
+// IDisposable: zamanlayıcı simülasyonunda cihaz nesnesi veritabanına henüz yazılmamış tüketim biriktirir.
+// Nesneyle işi biten Dispose() çağırır; Dispose bu tüketimi ve cihazın son durumunu loga yazar.
+// Dispose unutulursa yıkıcı (~Cihaz) çalışır ama veritabanına yazamaz, sadece uyarı bırakır.
+//
+// INotifyPropertyChanged: kontrol panelindeki kartlar, nesne değişince (aç/kapat, ayar, simülasyon)
+// liste baştan yüklenmeden kendini günceller.
+public abstract class Cihaz : IDisposable, INotifyPropertyChanged
 {
-    // Bellekte şu an kaç Cihaz nesnesi var? Kurucu artırır, yıkıcı azaltır.
+    // Bellekte şu an kaç Cihaz nesnesi var? Kurucu artırır; Dispose veya yıkıcı azaltır.
     private static int aktifNesneSayisi;
 
     public static int AktifNesneSayisi
@@ -17,7 +25,17 @@ public abstract class Cihaz
 
     private string ad = "";
     private double guc;
+    private bool durum;
     private int ayar;
+    private bool birakildi;   // Dispose edildi mi?
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    // Ekrana bağlı tüm özellikler yeniden okunsun (boş ad: "hepsi değişti").
+    protected void Degisti(string ozellik = "")
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(ozellik));
+    }
 
     public int Id { get; set; }
 
@@ -29,6 +47,7 @@ public abstract class Cihaz
             if (string.IsNullOrWhiteSpace(value))
                 throw new ArgumentException("Cihaz adı boş olamaz.");
             ad = value.Trim();
+            Degisti();
         }
     }
 
@@ -43,11 +62,20 @@ public abstract class Cihaz
             if (value < 0)
                 throw new ArgumentException("Güç negatif olamaz.");
             guc = value;
+            Degisti();
         }
     }
 
     // true: açık, false: kapalı
-    public bool Durum { get; set; }
+    public bool Durum
+    {
+        get { return durum; }
+        set
+        {
+            durum = value;
+            Degisti();
+        }
+    }
 
     // Türe göre anlamı değişen tek ayar (ışıkta parlaklık, termostatta sıcaklık...).
     // Geçerli aralığı alt sınıf AyarMin / AyarMax ile söyler.
@@ -59,6 +87,7 @@ public abstract class Cihaz
             if (value < AyarMin || value > AyarMax)
                 throw new ArgumentException(AyarEtiketi + " " + AyarMin + " ile " + AyarMax + " arasında olmalı.");
             ayar = value;
+            Degisti();
         }
     }
 
@@ -104,13 +133,82 @@ public abstract class Cihaz
         Interlocked.Increment(ref aktifNesneSayisi);
     }
 
-    // ---- Yıkıcı ----
+    // ---- Zamanlayıcı simülasyonu ----
+
+    // Simülasyonda biriken, henüz veritabanına yazılmamış tüketim ve açık kalma süresi.
+    public Enerji SimuleTuketim { get; private set; } = Enerji.Sifir;
+    public TimeSpan SimuleSure { get; private set; }
+
+    // Dispose edilince birikenler bununla kaydedilir. Veritabanından gelen cihazlarda CihazDeposu'dur;
+    // formda elle üretilen geçici nesnelerde null (onlar simülasyona girmez).
+    public ICihazKaydedici? Kaydedici { get; set; }
+
+    // Zamanlayıcının her tikinde çağrılır: cihaz açıksa "sure" kadar çalışmış sayılır.
+    // AnlikGuc çok şekilli olduğu için her tür kendi gücüyle tüketir.
+    public void SimulasyonAdimi(TimeSpan sure)
+    {
+        ObjectDisposedException.ThrowIf(birakildi, this);
+        if (!Durum) return;
+
+        SimuleTuketim = SimuleTuketim + AcikKalmaTuketimi(sure);   // Enerji'nin + operatörü
+        SimuleSure += sure;
+        Degisti(nameof(SimulasyonVar));
+        Degisti(nameof(SimulasyonMetni));
+    }
+
+    public bool SimulasyonVar
+    {
+        get { return SimuleSure > TimeSpan.Zero; }
+    }
+
+    // Birikenleri Kaydedici'ye yazdırıp sıfırlar. Cihaz kapatılmadan önce ve Dispose'da çağrılır.
+    public void SimulasyonuKaydet()
+    {
+        if (!SimulasyonVar) return;
+
+        Kaydedici?.SimulasyonKaydet(this, SimuleSure, SimuleTuketim);
+        SimuleTuketim = Enerji.Sifir;
+        SimuleSure = TimeSpan.Zero;
+        Degisti(nameof(SimulasyonVar));
+        Degisti(nameof(SimulasyonMetni));
+    }
+
+    // ---- Kaynak temizliği: IDisposable ve yıkıcı ----
+
+    // using bloğunun sonunda ya da elle çağrılır. Birikenleri kaydeder; artık yıkıcıya gerek kalmaz.
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);   // temizlik yapıldı, GC yıkıcıyı çalıştırmasın
+    }
+
+    // Standart Dispose deseni. bırakılıyor = true: Dispose() çağırdı, diğer nesneler (veritabanı) kullanılabilir.
+    // false: yıkıcı çağırdı; GC'nin kendi iş parçacığındayız ve başka nesneler çoktan silinmiş olabilir,
+    // o yüzden veritabanına dokunulmaz.
+    protected virtual void Dispose(bool birakiliyor)
+    {
+        if (birakildi) return;
+
+        if (birakiliyor)
+        {
+            SimulasyonuKaydet();   // hata fırlatırsa birakildi false kalır, Dispose tekrar denenebilir
+        }
+        else if (SimulasyonVar)
+        {
+            Debug.WriteLine("UYARI: \"" + ad + "\" Dispose edilmeden silindi; simülasyondaki "
+                            + SimuleTuketim + " kaydedilemedi.");
+        }
+
+        birakildi = true;
+        Interlocked.Decrement(ref aktifNesneSayisi);
+    }
 
     // C#'ta yıkıcıyı biz çağırmayız: nesneye hiçbir değişken bağlı kalmayınca
     // çöp toplayıcı (GC) belleği temizlerken çalıştırır. Ne zaman çalışacağı belli değildir.
+    // Dispose edilmiş nesnelerde hiç çalışmaz (SuppressFinalize).
     ~Cihaz()
     {
-        Interlocked.Decrement(ref aktifNesneSayisi);
+        Dispose(false);
         Debug.WriteLine("Cihaz nesnesi bellekten silindi: " + ad);
     }
 
@@ -188,6 +286,11 @@ public abstract class Cihaz
     public string AcKapatMetni
     {
         get { return Durum ? "Kapat" : "Aç"; }
+    }
+
+    public string SimulasyonMetni
+    {
+        get { return "Simülasyonda " + Sure.Metin(SimuleSure) + " açık, " + SimuleTuketim; }
     }
 
     // Çok şekillilik: EnerjiTuketimiHesapla her türde kendi sınıfındaki hesapla çalışır.

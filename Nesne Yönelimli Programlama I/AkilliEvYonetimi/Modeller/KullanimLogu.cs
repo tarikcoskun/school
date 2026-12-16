@@ -1,12 +1,14 @@
 namespace AkilliEvYonetimi.Modeller;
 
-// KullanimLoglari tablosunun bir satırı: bir cihazın açılması, kapanması veya ayarının değişmesi.
+// KullanimLoglari tablosunun bir satırı: bir cihazın açılması, kapanması, ayarının değişmesi
+// veya simülasyonda harcadığı enerji.
 public class KullanimLogu
 {
     public const string Eklendi = "Eklendi";
     public const string Acildi = "Açıldı";
     public const string Kapatildi = "Kapatıldı";
     public const string AyarDegisti = "Ayar";
+    public const string Simulasyon = "Simülasyon";   // zamanlayıcı simülasyonunun tüketimi (Dispose'da yazılır)
 
     public int Id { get; }
     public int CihazId { get; }

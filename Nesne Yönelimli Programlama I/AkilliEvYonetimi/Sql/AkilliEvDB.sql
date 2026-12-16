@@ -51,11 +51,12 @@ CREATE TABLE Cihazlar (
 
 -- Cihazın her açılışı, kapanışı ve ayar değişikliği bir satırdır.
 -- TuketimKwh "Kapatıldı" satırlarında dolar: o açık kalma süresinde harcanan enerji.
+-- "Simülasyon" satırlarında da: zamanlayıcıyla hızlandırılmış sürede harcanan enerji.
 CREATE TABLE KullanimLoglari (
     Id         INT IDENTITY(1,1) PRIMARY KEY,
     CihazId    INT            NOT NULL CONSTRAINT FK_Loglar_Cihazlar REFERENCES Cihazlar(Id) ON DELETE CASCADE,
     Tarih      DATETIME2(0)   NOT NULL CONSTRAINT DF_Loglar_Tarih DEFAULT SYSDATETIME(),
-    Islem      NVARCHAR(20)   NOT NULL,          -- Eklendi / Açıldı / Kapatıldı / Ayar
+    Islem      NVARCHAR(20)   NOT NULL,          -- Eklendi / Açıldı / Kapatıldı / Ayar / Simülasyon
     Aciklama   NVARCHAR(200)  NOT NULL CONSTRAINT DF_Loglar_Aciklama DEFAULT N'',
     TuketimKwh DECIMAL(10,3)  NOT NULL CONSTRAINT DF_Loglar_Tuketim DEFAULT 0
 );

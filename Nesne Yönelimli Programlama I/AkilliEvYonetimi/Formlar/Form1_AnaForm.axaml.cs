@@ -72,7 +72,19 @@ public partial class Form1_AnaForm : Window
     {
         // Alt kontrollerin (ComboBox, DataGrid) SelectionChanged olayları da buraya kadar yükselir.
         if (e.Source != sekmeler) return;
+
+        // Ayrılınan sekmedeki form kaynaklarını bıraksın (ör. Kontrol Paneli simülasyonu durdurur).
+        foreach (object eski in e.RemovedItems)
+        {
+            if (eski is TabItem { Content: TemelForm form }) form.FormGizlendi();
+        }
         SeciliFormuYenile();
+    }
+
+    // Pencere kapanırken açık sekmedeki form da kaynaklarını bıraksın (simülasyon tüketimi loga yazılsın).
+    private void Form_Closing(object? sender, WindowClosingEventArgs e)
+    {
+        if (sekmeler.SelectedItem is TabItem { Content: TemelForm form }) form.FormGizlendi();
     }
 
     private async void BtnTekrarDene_Click(object? sender, RoutedEventArgs e)

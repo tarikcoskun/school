@@ -4,7 +4,8 @@
         Title="Akıllı Ev Cihaz Yönetimi"
         Width="1200" Height="760" MinWidth="980" MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        Opened="Form_Opened">
+        Opened="Form_Opened"
+        Closing="Form_Closing">
 
   <DockPanel>
 

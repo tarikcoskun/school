@@ -90,6 +90,21 @@
               Content="Tüm cihazları kapat" Click="BtnTumunuKapat_Click" />
     </Grid>
 
+    <!-- Zamanlayıcı ile tüketim simülasyonu -->
+    <Border DockPanel.Dock="Top" Classes="panel" Padding="10" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="Auto,8,200,12,Auto,12,*">
+        <TextBlock Text="Simülasyon" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <ComboBox x:Name="cmbHiz" Grid.Column="2" HorizontalAlignment="Stretch" SelectedIndex="1">
+          <ComboBoxItem Content="1 saniye = 1 dakika" />
+          <ComboBoxItem Content="1 saniye = 10 dakika" />
+          <ComboBoxItem Content="1 saniye = 1 saat" />
+        </ComboBox>
+        <Button x:Name="btnSimulasyon" Grid.Column="4" MinWidth="110" Content="Başlat" Click="BtnSimulasyon_Click" />
+        <TextBlock x:Name="lblSimulasyon" Grid.Column="6" Classes="aciklama" VerticalAlignment="Center" TextWrapping="Wrap"
+                   Text="Açık cihazlar hızlandırılmış zamanda çalışır. Durdurunca her cihaz nesnesi Dispose edilir ve tüketimini loga yazar." />
+      </Grid>
+    </Border>
+
     <ScrollViewer x:Name="kaydirma">
       <ItemsControl x:Name="icKartlar">
         <ItemsControl.ItemsPanel>
@@ -123,6 +138,8 @@
                   <TextBlock Classes="kucuk">
                     <Run Text="Bu ayarla " /><Run Text="{Binding TuketimTahmini}" />
                   </TextBlock>
+                  <TextBlock Classes="kucuk" Foreground="#1565C0" FontWeight="SemiBold"
+                             IsVisible="{Binding SimulasyonVar}" Text="{Binding SimulasyonMetni}" />
                 </StackPanel>
               </StackPanel>
             </Border>

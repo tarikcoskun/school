@@ -36,12 +36,30 @@ public partial class Form3_OdaOzeti : TemelForm
         }
 
         lblToplam.Text = "Evde " + ozetler.Count + " oda, " + cihaz + " cihaz (" + acik + " açık). "
-                         + "Anlık toplam güç " + anlikGuc.ToString("0.#") + " W, toplam tüketim " + toplam + ".";
+                         + "Anlık toplam güç " + anlikGuc.ToString("0.#") + " W, toplam tüketim " + toplam + "."
+                         + EnCokEnAzFarki(ozetler);
         NesneSayisiniYaz();
     }
 
-    // Her listelemede yeni Cihaz nesneleri üretilir; eskiler çöp toplayıcı çalışınca
-    // yıkıcı (~Cihaz) ile sayaçtan düşer.
+    // En çok ve en az tüketen oda arasındaki fark: Enerji'nin <, > ve - operatörleri.
+    private static string EnCokEnAzFarki(List<OdaOzeti> ozetler)
+    {
+        if (ozetler.Count < 2) return "";
+
+        OdaOzeti enCok = ozetler[0], enAz = ozetler[0];
+        foreach (OdaOzeti o in ozetler)
+        {
+            if (o.ToplamTuketim > enCok.ToplamTuketim) enCok = o;
+            if (o.ToplamTuketim < enAz.ToplamTuketim) enAz = o;
+        }
+        if (enCok.ToplamTuketim == enAz.ToplamTuketim) return "";
+
+        Enerji fark = enCok.ToplamTuketim - enAz.ToplamTuketim;
+        return "\nEn çok tüketen oda " + enCok.OdaAdi + ", en az tüketen odadan (" + enAz.OdaAdi + ") " + fark + " fazla.";
+    }
+
+    // Her listelemede yeni Cihaz nesneleri üretilir. Dispose edilenler sayaçtan hemen düşer;
+    // bu ekrandaki gibi Dispose edilmeyenler ise çöp toplayıcı çalışınca yıkıcı (~Cihaz) ile düşer.
     private void NesneSayisiniYaz()
     {
         lblNesne.Text = "Bellekteki Cihaz nesnesi: " + Cihaz.AktifNesneSayisi;

@@ -14,6 +14,8 @@ kaydeden simülasyon uygulaması. C# + **Avalonia UI** (Mac ve Windows'ta aynı 
 | 2 | CRUD ekranı (DataGrid) ve oda özeti | `Formlar/` (`Form2_Cihazlar`, `Form3_OdaOzeti`, `Form4_KullanimLoglari`) |
 | 3 | Kalıtım hiyerarşisi + `virtual` / `override` (`Ac`, `Kapat`, `EnerjiTuketimiHesapla`) | `Modeller/` (`Cihaz`, `Isik`, `Termostat`, `Kamera`) |
 | 3 | Türe özel kontrol paneli ve «Tüm cihazları kapat» | `Formlar/Form5_KontrolPaneli` |
+| 4 | `Enerji` operatörleri (`+ - * < > <= >= == !=`) | `Modeller/Enerji.cs`; toplamlar `+` ile, oda farkı `-` ile (`Form3_OdaOzeti`) |
+| 4 | `IDisposable` + yıkıcı, `Timer` ile tüketim simülasyonu | `Modeller/Cihaz.cs`, `Modeller/ICihazKaydedici.cs`, `Formlar/Form5_KontrolPaneli` |
 
 ## SQL Server'ı çalıştırma
 
@@ -73,18 +75,23 @@ veritabanını silmek (`DROP DATABASE AkilliEvDB`) yeterli.
   termostatta hedef sıcaklık (− / +), kamerada kayıt / canlı izleme geçişi. Kartta aç / kapat ve
   "bu ayarla 1 / 24 saatte" enerji tahmini var. «Tüm cihazları kapat» ekrandaki açık cihazların hepsini
   kapatır ve her cihazın kendi kapanış açıklamasını gösterir (oda seçiliyse sadece o odanınkileri).
+  **Simülasyon** satırı bir zamanlayıcıyla açık cihazları hızlandırılmış zamanda çalıştırır
+  (1 saniye = 1 dakika / 10 dakika / 1 saat); kartlarda biriken tüketim görünür. Durdurunca, oda filtresi
+  değişince veya sekmeden çıkınca kartlardaki cihaz nesneleri `Dispose` edilir ve her biri tüketimini
+  son durumuyla birlikte "Simülasyon" logu olarak yazar.
 - **Cihazlar:** DataGrid'de listeleme, oda filtresi ve arama; ekle / güncelle / sil; aç / kapat.
   Tür seçilince ayar kutusu o türe göre değişir (parlaklık %, hedef °C, kayıt modu).
 - **Oda Özeti:** Her odada kaç cihaz olduğu (türlere göre), açık cihaz sayısı, anlık güç ve toplam tüketim.
-- **Kullanım Logları:** Aç / kapat / ayar geçmişi; kapanışlarda o sürede harcanan enerji (kWh).
+- **Kullanım Logları:** Aç / kapat / ayar / simülasyon geçmişi; kapanışlarda ve simülasyonda harcanan enerji (kWh).
 
 ## OOP konuları nerede?
 
 | Konu | Yer |
 | --- | --- |
 | Kurucu ve aşırı yükleme | `Cihaz(ad, oda)` ve `Cihaz(ad, oda, guc, durum)`; alt sınıflarda `: base(...)` |
-| Yıkıcı | `~Cihaz()` — Oda Özeti'ndeki "Çöp toplayıcıyı çalıştır" ile sayaç düşüşü görülebilir |
+| Yıkıcı ve `IDisposable` | `Cihaz : IDisposable` standart Dispose deseniyle: `Dispose()` simülasyon tüketimini `ICihazKaydedici` (`CihazDeposu`) ile loga yazar ve `GC.SuppressFinalize` çağırır; unutulursa `~Cihaz()` veritabanına dokunmadan uyarı bırakır. `using` örneği: `Form2_Cihazlar.AyarKutusunuHazirla`. Oda Özeti'ndeki "Çöp toplayıcıyı çalıştır" ile Dispose edilmemiş nesnelerin sayaçtan düşüşü görülebilir |
+| Zamanlayıcı | `DispatcherTimer` (WinForms `Timer`'ının karşılığı), `Form5_KontrolPaneli.Zamanlayici_Tick` → `Cihaz.SimulasyonAdimi` |
 | Kalıtım | `Isik`, `Termostat`, `Kamera` : `Cihaz` |
 | Çok şekillilik | `virtual Ac()`, `virtual Kapat()`, `virtual EnerjiTuketimiHesapla(int saat)` her alt sınıfta `override`; `abstract AnlikGuc()`, `AyarMetni()`; `Oda.ToplamAnlikGuc()`; Kontrol Paneli'nde `List<Cihaz>` üzerinde `Kapat()` (`BtnTumunuKapat_Click`) |
 | Türe özel üyeler | `Isik`: `Parlaklik`, `LosMu`, `ParlaklikDegistir()`; `Termostat`: `HedefSicaklik`, `KorumaOrani`, `SicaklikArttir/Azalt()`; `Kamera`: `KayitYapiyor`, `ModDegistir()` |
-| Operatör yeniden tanımlama | `Enerji`: `+ - * > < >= <= == !=` |
+| Operatör yeniden tanımlama | `Enerji`: `+ - * > < >= <= == !=`; toplamlarda `+` (Oda Özeti, Loglar, simülasyon), en çok / en az tüketen odada `>` `<` `-` |

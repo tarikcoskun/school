@@ -97,9 +97,10 @@ public partial class Form2_Cihazlar : TemelForm
 
     // Tür değişince ayar kutusunun etiketi ve aralığı o türe göre ayarlanır.
     // Bunun için o türden örnek bir nesne üretilir (Cihaz(ad, oda) kurucusuyla) ve ondan okunur.
+    // using: metot bitince ornek.Dispose() kendiliğinden çağrılır; nesne yıkıcıyı (GC'yi) beklemeden bırakılır.
     private void AyarKutusunuHazirla(bool varsayilanlariYaz)
     {
-        Cihaz ornek = Cihaz.Olustur(SeciliTur(), "örnek", new Oda("örnek"));
+        using Cihaz ornek = Cihaz.Olustur(SeciliTur(), "örnek", new Oda("örnek"));
         lblAyar.Text = ornek.AyarEtiketi;
         nudAyar.Minimum = ornek.AyarMin;
         nudAyar.Maximum = ornek.AyarMax;

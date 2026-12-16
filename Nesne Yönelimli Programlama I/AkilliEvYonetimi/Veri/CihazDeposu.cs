@@ -4,7 +4,8 @@ using Microsoft.Data.SqlClient;
 namespace AkilliEvYonetimi.Veri;
 
 // Cihazlar tablosunun CRUD işlemleri. Durum ve ayar değişiklikleri KullanimLoglari'na da yazılır.
-public class CihazDeposu
+// ICihazKaydedici: listelenen cihazlar Dispose edilirken simülasyon tüketimlerini buraya yazdırır.
+public class CihazDeposu : ICihazKaydedici
 {
     private readonly VeriTabani vt;
 
@@ -40,6 +41,7 @@ public class CihazDeposu
                                             (double)r.GetDecimal(3), r.GetBoolean(4));
                 cihaz.Id = r.GetInt32(0);
                 cihaz.Ayar = r.GetInt32(5);
+                cihaz.Kaydedici = this;
                 return cihaz;
             },
             VeriTabani.P("@odaId", odaId),
@@ -144,6 +146,9 @@ public class CihazDeposu
         harcanan = Enerji.Sifir;
         if (!cihaz.Durum) return "";
 
+        // Simülasyonda biriken tüketim varsa önce o yazılsın (log sırası: Simülasyon, sonra Kapatıldı).
+        cihaz.SimulasyonuKaydet();
+
         // Süre sunucunun saatiyle hesaplanır (loglar da sunucu saatiyle yazılıyor).
         object? saniye = vt.Skaler("""
             SELECT DATEDIFF(SECOND, MAX(Tarih), SYSDATETIME())
@@ -158,7 +163,7 @@ public class CihazDeposu
         string aciklama = cihaz.Kapat();                    // virtual: ışık söner, kamera kaydı bitirir...
 
         vt.Calistir("UPDATE Cihazlar SET Durum = 0 WHERE Id = @id", VeriTabani.P("@id", cihaz.Id));
-        LogYaz(cihaz.Id, KullanimLogu.Kapatildi, SureMetni(sure) + " açık kaldı. " + aciklama, harcanan);
+        LogYaz(cihaz.Id, KullanimLogu.Kapatildi, Sure.Metin(sure) + " açık kaldı. " + aciklama, harcanan);
         return aciklama;
     }
 
@@ -171,6 +176,15 @@ public class CihazDeposu
                     VeriTabani.P("@id", cihaz.Id));
         LogYaz(cihaz.Id, KullanimLogu.AyarDegisti,
                cihaz.AyarEtiketiKisa() + " " + eskiAyarMetni + " → " + cihaz.AyarMetni(), Enerji.Sifir);
+    }
+
+    // ICihazKaydedici: cihaz nesnesi Dispose edilirken (veya kapatılmadan önce) çağırır.
+    // Durum kaydı: simülasyon tüketimi ve cihazın o anki durumu / ayarı bir log satırı olur.
+    public void SimulasyonKaydet(Cihaz cihaz, TimeSpan sure, Enerji tuketim)
+    {
+        LogYaz(cihaz.Id, KullanimLogu.Simulasyon,
+               Sure.Metin(sure) + " simüle edildi. Son durum: " + cihaz.DurumMetni + ", " + cihaz.AyarMetni(),
+               tuketim);
     }
 
     // Cihaz silinince logları da silinir (tabloda ON DELETE CASCADE).
@@ -202,15 +216,5 @@ public class CihazDeposu
 
         if (Convert.ToInt32(sayi) > 0)
             throw new IslemHatasi(cihaz.Oda.Ad + " odasında \"" + cihaz.Ad + "\" adlı bir cihaz zaten var.");
-    }
-
-    private static string SureMetni(TimeSpan sure)
-    {
-        if (sure.TotalMinutes < 1) return (int)sure.TotalSeconds + " saniye";
-        if (sure.TotalHours < 1) return (int)sure.TotalMinutes + " dakika";
-
-        string metin = (int)sure.TotalHours + " saat";
-        if (sure.Minutes > 0) metin += " " + sure.Minutes + " dakika";
-        return metin;
     }
 }

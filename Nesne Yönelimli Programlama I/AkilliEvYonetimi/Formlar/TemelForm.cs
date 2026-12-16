@@ -22,6 +22,12 @@ public abstract class TemelForm : UserControl
     // başka sekmede yapılan değişiklikler burada da görünsün diye liste yeniden doldurulur.
     public abstract void FormAcildi();
 
+    // Başka sekmeye geçilince veya pencere kapanırken ana pencere çağırır.
+    // Elinde bırakılması gereken kaynak (zamanlayıcı, Dispose edilecek nesne) tutan form override eder.
+    public virtual void FormGizlendi()
+    {
+    }
+
     // Mesaj kutularının bağlanacağı pencere: bu formu gösteren ana pencere.
     protected Window Sahip
     {
