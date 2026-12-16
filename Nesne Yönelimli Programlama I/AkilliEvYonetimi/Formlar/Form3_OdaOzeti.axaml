@@ -1,0 +1,42 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:AkilliEvYonetimi.Formlar"
+             xmlns:m="using:AkilliEvYonetimi.Modeller"
+             x:Class="AkilliEvYonetimi.Formlar.Form3_OdaOzeti">
+
+  <DockPanel Margin="12,16,12,12">
+
+    <TextBlock DockPanel.Dock="Top" Classes="bolumBaslik" Text="Oda başına cihaz sayısı ve enerji tüketimi" />
+
+    <!-- Alt: toplamlar ve yıkıcı (destructor) gösterimi -->
+    <Border DockPanel.Dock="Bottom" Classes="panel" Margin="0,12,0,0">
+      <Grid ColumnDefinitions="*,Auto,Auto">
+        <TextBlock x:Name="lblToplam" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock x:Name="lblNesne" Grid.Column="1" Classes="aciklama" VerticalAlignment="Center" Margin="16,0" />
+        <Button x:Name="btnGc" Grid.Column="2" Content="Çöp toplayıcıyı çalıştır" Click="BtnGc_Click" />
+      </Grid>
+    </Border>
+
+    <TextBlock DockPanel.Dock="Bottom" Classes="aciklama" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap"
+               Text="Anlık güç: şu an açık cihazların çektiği güç. Toplam tüketim: kullanım loglarındaki kapanış kayıtlarının toplamı. Kırmızı: en çok tüketen oda." />
+
+    <DataGrid x:Name="dgOzet" x:DataType="m:OdaOzeti" CanUserSortColumns="True">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Oda" Binding="{Binding OdaAdi, Mode=OneWay}" Width="*" />
+        <DataGridTextColumn Header="Cihaz Sayısı" Binding="{Binding CihazSayisi, Mode=OneWay}" Width="120" />
+        <DataGridTextColumn Header="Işık" Binding="{Binding IsikSayisi, Mode=OneWay}" Width="70" />
+        <DataGridTextColumn Header="Termostat" Binding="{Binding TermostatSayisi, Mode=OneWay}" Width="120" />
+        <DataGridTextColumn Header="Kamera" Binding="{Binding KameraSayisi, Mode=OneWay}" Width="105" />
+        <DataGridTextColumn Header="Açık" Binding="{Binding AcikCihazSayisi, Mode=OneWay}" Width="70" />
+        <DataGridTextColumn Header="Anlık Güç" Binding="{Binding AnlikGucMetni, Mode=OneWay}" Width="120" />
+        <DataGridTemplateColumn Header="Toplam Tüketim" Width="150">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="m:OdaOzeti">
+              <TextBlock Classes="tuketim" Classes.vurgu="{Binding EnCokTuketen}" Text="{Binding TuketimMetni}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</f:TemelForm>

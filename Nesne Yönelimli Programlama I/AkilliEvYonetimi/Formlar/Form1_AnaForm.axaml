@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AkilliEvYonetimi.Formlar.Form1_AnaForm"
+        Title="Akıllı Ev Cihaz Yönetimi"
+        Width="1200" Height="760" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Opened="Form_Opened">
+
+  <DockPanel>
+
+    <!-- Durum çubuğu -->
+    <Border DockPanel.Dock="Bottom" Background="#F6F7F9" BorderBrush="#E1E4E8" BorderThickness="0,1,0,0" Padding="16,5">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="lblDurum" FontSize="12" />
+        <TextBlock x:Name="lblSunucu" Grid.Column="1" FontSize="12" Classes="aciklama" />
+      </Grid>
+    </Border>
+
+    <Panel>
+      <!-- Bağlantı kurulana kadar / kurulamazsa gösterilir -->
+      <StackPanel x:Name="pnlBaglanti" HorizontalAlignment="Center" VerticalAlignment="Center"
+                  MaxWidth="560" Spacing="14">
+        <TextBlock x:Name="lblBaglantiBaslik" Classes="baslik" Text="SQL Server'a bağlanılıyor..." />
+        <TextBlock x:Name="lblBaglantiHata" TextWrapping="Wrap" Classes="aciklama" />
+        <Button x:Name="btnTekrarDene" Content="Tekrar dene" Classes="accent" IsVisible="False"
+                Click="BtnTekrarDene_Click" />
+      </StackPanel>
+
+      <TabControl x:Name="sekmeler" Margin="8,4,8,0" IsVisible="False"
+                  SelectionChanged="Sekmeler_SelectionChanged">
+        <TabItem x:Name="tabKontrol" Header="Kontrol Paneli" />
+        <TabItem x:Name="tabCihazlar" Header="Cihazlar" />
+        <TabItem x:Name="tabOzet" Header="Oda Özeti" />
+        <TabItem x:Name="tabLoglar" Header="Kullanım Logları" />
+      </TabControl>
+    </Panel>
+  </DockPanel>
+</Window>

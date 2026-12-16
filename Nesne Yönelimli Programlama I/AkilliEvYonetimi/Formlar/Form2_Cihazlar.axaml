@@ -1,0 +1,84 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:AkilliEvYonetimi.Formlar"
+             xmlns:m="using:AkilliEvYonetimi.Modeller"
+             x:Class="AkilliEvYonetimi.Formlar.Form2_Cihazlar">
+
+  <DockPanel Margin="12,16,12,12">
+
+    <!-- Sağ: cihaz bilgileri -->
+    <Border DockPanel.Dock="Right" Classes="panel" Width="300" Margin="16,0,0,0">
+      <ScrollViewer>
+        <StackPanel>
+          <TextBlock x:Name="lblMod" FontSize="16" FontWeight="SemiBold" Text="Yeni Cihaz" />
+
+          <TextBlock Classes="etiket" Text="Cihaz adı *" />
+          <TextBox x:Name="txtAd" />
+
+          <TextBlock Classes="etiket" Text="Oda *" />
+          <ComboBox x:Name="cmbOda" HorizontalAlignment="Stretch" />
+
+          <TextBlock Classes="etiket" Text="Tür *" />
+          <ComboBox x:Name="cmbTur" HorizontalAlignment="Stretch" SelectionChanged="CmbTur_SelectionChanged">
+            <ComboBoxItem Content="Işık" />
+            <ComboBoxItem Content="Termostat" />
+            <ComboBoxItem Content="Kamera" />
+          </ComboBox>
+
+          <TextBlock Classes="etiket" Text="Güç (W)" />
+          <NumericUpDown x:Name="nudGuc" Minimum="0" Maximum="10000" Increment="5" FormatString="0.#" />
+
+          <TextBlock x:Name="lblAyar" Classes="etiket" Text="Ayar" TextWrapping="Wrap" />
+          <NumericUpDown x:Name="nudAyar" Increment="1" FormatString="0" />
+
+          <CheckBox x:Name="chkAcik" Content="Açık" Margin="0,10,0,0" />
+
+          <Grid ColumnDefinitions="*,8,*" RowDefinitions="Auto,8,Auto" Margin="0,20,0,0">
+            <Button x:Name="btnEkle" Grid.Row="0" Grid.Column="0" Classes="genis accent"
+                    Content="Ekle" Click="BtnEkle_Click" />
+            <Button x:Name="btnGuncelle" Grid.Row="0" Grid.Column="2" Classes="genis"
+                    Content="Güncelle" Click="BtnGuncelle_Click" IsEnabled="False" />
+            <Button x:Name="btnSil" Grid.Row="2" Grid.Column="0" Classes="genis"
+                    Content="Sil" Click="BtnSil_Click" IsEnabled="False" />
+            <Button x:Name="btnTemizle" Grid.Row="2" Grid.Column="2" Classes="genis"
+                    Content="Temizle" Click="BtnTemizle_Click" />
+          </Grid>
+
+          <Button x:Name="btnAcKapat" Classes="genis" Margin="0,16,0,0" MinHeight="40"
+                  Content="Aç / Kapat" Click="BtnAcKapat_Click" IsEnabled="False" />
+          <TextBlock x:Name="lblSaatlik" Classes="aciklama" FontSize="12" Margin="0,8,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- Üst: oda filtresi ve arama -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="180,10,*,Auto" Margin="0,0,0,10">
+      <ComboBox x:Name="cmbOdaFiltre" Grid.Column="0" HorizontalAlignment="Stretch"
+                SelectionChanged="CmbOdaFiltre_SelectionChanged" />
+      <TextBox x:Name="txtArama" Grid.Column="2" PlaceholderText="Cihaz adında ara"
+               TextChanged="TxtArama_TextChanged" />
+      <TextBlock x:Name="lblSayi" Grid.Column="3" Classes="aciklama"
+                 VerticalAlignment="Center" Margin="12,0,0,0" />
+    </Grid>
+
+    <!-- Cihaz listesi (WinForms'taki DataGridView) -->
+    <DataGrid x:Name="dgCihazlar" x:DataType="m:Cihaz" SelectionChanged="DgCihazlar_SelectionChanged">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="No" Binding="{Binding Id, Mode=OneWay}" Width="64" />
+        <DataGridTextColumn Header="Cihaz" Binding="{Binding Ad, Mode=OneWay}" Width="1.8*" />
+        <DataGridTextColumn Header="Tür" Binding="{Binding TurAdi, Mode=OneWay}" Width="95" />
+        <DataGridTextColumn Header="Oda" Binding="{Binding OdaAdi, Mode=OneWay}" Width="*" />
+        <DataGridTextColumn Header="Güç" Binding="{Binding Guc, Mode=OneWay, StringFormat='{}{0:0.#} W'}" Width="80" />
+        <DataGridTemplateColumn Header="Durum" Width="85">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate x:DataType="m:Cihaz">
+              <TextBlock Classes="durum" Classes.acik="{Binding Durum}" Text="{Binding DurumMetni}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="Ayar" Binding="{Binding AyarGosterim, Mode=OneWay}" Width="100" />
+        <DataGridTextColumn Header="Anlık Güç" Binding="{Binding AnlikGucMetni, Mode=OneWay}" Width="100" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</f:TemelForm>

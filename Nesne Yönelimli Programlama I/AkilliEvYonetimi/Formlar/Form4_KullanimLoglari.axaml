@@ -1,0 +1,29 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:AkilliEvYonetimi.Formlar"
+             xmlns:m="using:AkilliEvYonetimi.Modeller"
+             x:Class="AkilliEvYonetimi.Formlar.Form4_KullanimLoglari">
+
+  <DockPanel Margin="12,16,12,12">
+
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="180,10,260,*" Margin="0,0,0,10">
+      <ComboBox x:Name="cmbOda" Grid.Column="0" HorizontalAlignment="Stretch"
+                SelectionChanged="CmbOda_SelectionChanged" />
+      <ComboBox x:Name="cmbCihaz" Grid.Column="2" HorizontalAlignment="Stretch"
+                SelectionChanged="CmbCihaz_SelectionChanged" />
+      <TextBlock x:Name="lblOzet" Grid.Column="3" Classes="aciklama"
+                 VerticalAlignment="Center" HorizontalAlignment="Right" />
+    </Grid>
+
+    <DataGrid x:Name="dgLoglar" x:DataType="m:KullanimLogu" CanUserSortColumns="False">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Tarih" Binding="{Binding Tarih, Mode=OneWay, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" Width="160" />
+        <DataGridTextColumn Header="Oda" Binding="{Binding OdaAdi, Mode=OneWay}" Width="120" />
+        <DataGridTextColumn Header="Cihaz" Binding="{Binding CihazAdi, Mode=OneWay}" Width="*" />
+        <DataGridTextColumn Header="İşlem" Binding="{Binding Islem, Mode=OneWay}" Width="100" />
+        <DataGridTextColumn Header="Açıklama" Binding="{Binding Aciklama, Mode=OneWay}" Width="1.4*" />
+        <DataGridTextColumn Header="Tüketim" Binding="{Binding TuketimMetni, Mode=OneWay}" Width="110" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</f:TemelForm>

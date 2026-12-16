@@ -1,0 +1,134 @@
+<f:TemelForm xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:AkilliEvYonetimi.Formlar"
+             xmlns:m="using:AkilliEvYonetimi.Modeller"
+             x:Class="AkilliEvYonetimi.Formlar.Form5_KontrolPaneli">
+
+  <f:TemelForm.Styles>
+    <Style Selector="Border.kart">
+      <Setter Property="Width" Value="280" />
+      <Setter Property="Margin" Value="0,0,12,12" />
+      <Setter Property="Padding" Value="14" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Background" Value="#F6F7F9" />
+      <Setter Property="BorderBrush" Value="#E1E4E8" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Border.kart.acik">
+      <Setter Property="Background" Value="#FFFFFF" />
+      <Setter Property="BorderBrush" Value="#81C784" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBlock.buyuk">
+      <Setter Property="FontSize" Value="26" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBlock.kucuk">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="#666" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.kayit">
+      <Setter Property="Foreground" Value="#888" />
+    </Style>
+    <Style Selector="TextBlock.kayit.aktif">
+      <Setter Property="Foreground" Value="#C62828" />
+    </Style>
+    <Style Selector="Button.adim">
+      <Setter Property="Width" Value="40" />
+      <Setter Property="FontSize" Value="16" />
+    </Style>
+  </f:TemelForm.Styles>
+
+  <!-- Kartın ortası cihazın türüne göre seçilir: Avalonia, nesnenin sınıfına uyan DataTemplate'i kullanır.
+       Tüm kartlar aynı List<Cihaz>'tan gelir; ışığa parlaklık, termostata sıcaklık, kameraya mod paneli düşer. -->
+  <f:TemelForm.DataTemplates>
+
+    <DataTemplate DataType="m:Isik">
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="Auto,*,Auto,6,Auto">
+          <TextBlock Classes="buyuk" Text="{Binding AyarGosterim}" />
+          <TextBlock Grid.Column="1" Classes="kucuk" Text="parlaklık" VerticalAlignment="Center" Margin="8,0" />
+          <Button Grid.Column="2" Classes="adim" Content="−" Click="BtnParlaklikAzalt_Click" />
+          <Button Grid.Column="4" Classes="adim" Content="+" Click="BtnParlaklikArttir_Click" />
+        </Grid>
+        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Parlaklik}" Height="6" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="m:Termostat">
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="Auto,*,Auto,6,Auto">
+          <TextBlock Classes="buyuk" Text="{Binding AyarGosterim}" />
+          <TextBlock Grid.Column="1" Classes="kucuk" Text="hedef" VerticalAlignment="Center" Margin="8,0" />
+          <Button Grid.Column="2" Classes="adim" Content="−" Click="BtnSicaklikAzalt_Click" />
+          <Button Grid.Column="4" Classes="adim" Content="+" Click="BtnSicaklikArttir_Click" />
+        </Grid>
+        <TextBlock Classes="kucuk" Text="{Binding IsitmaDurumu}" />
+      </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="m:Kamera">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Classes="buyuk kayit" Classes.aktif="{Binding KayitYapiyor}" FontSize="18"
+                   Text="{Binding AyarGosterim}" />
+        <Button Grid.Column="1" Content="{Binding ModDugmesiMetni}" Click="BtnKameraMod_Click" />
+      </Grid>
+    </DataTemplate>
+
+  </f:TemelForm.DataTemplates>
+
+  <DockPanel Margin="12,16,12,12">
+
+    <!-- Üst: oda filtresi, özet ve "Tüm cihazları kapat" -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="180,12,*,Auto" Margin="0,0,0,12">
+      <ComboBox x:Name="cmbOdaFiltre" HorizontalAlignment="Stretch"
+                SelectionChanged="CmbOdaFiltre_SelectionChanged" />
+      <TextBlock x:Name="lblOzet" Grid.Column="2" Classes="aciklama" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <Button x:Name="btnTumunuKapat" Grid.Column="3" Classes="accent" Margin="12,0,0,0" MinHeight="36"
+              Content="Tüm cihazları kapat" Click="BtnTumunuKapat_Click" />
+    </Grid>
+
+    <ScrollViewer x:Name="kaydirma">
+      <ItemsControl x:Name="icKartlar">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <!-- Her kartın ortak kısmı (ad, oda, aç/kapat, güç). Orta kısım yukarıdaki türe özel şablonlardan gelir. -->
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="m:Cihaz">
+            <Border Classes="kart" Classes.acik="{Binding Durum}">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Ad}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="kucuk">
+                      <Run Text="{Binding TurAdi}" /><Run Text=" · " /><Run Text="{Binding OdaAdi}" />
+                    </TextBlock>
+                  </StackPanel>
+                  <Button Grid.Column="1" MinWidth="64" VerticalAlignment="Top"
+                          Content="{Binding AcKapatMetni}" Click="BtnAcKapat_Click" />
+                </Grid>
+
+                <ContentControl Content="{Binding}" />
+
+                <StackPanel Spacing="2">
+                  <TextBlock Classes="durum" Classes.acik="{Binding Durum}" Margin="0" FontSize="12">
+                    <Run Text="{Binding DurumMetni}" /><Run Text=" · anlık " /><Run Text="{Binding AnlikGucMetni}" />
+                  </TextBlock>
+                  <TextBlock Classes="kucuk">
+                    <Run Text="Bu ayarla " /><Run Text="{Binding TuketimTahmini}" />
+                  </TextBlock>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</f:TemelForm>
